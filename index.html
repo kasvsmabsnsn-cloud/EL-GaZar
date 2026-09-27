@@ -1,1021 +1,834 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ChemSearch Pr</title>
-<style>
-:root{
-  --bg:#060a12;
-  --line:rgba(255,255,255,.09);
-  --txt:#dfe9f5;
-  --mut:#7d8ea6;
-  --cyan:#00e5c0;
-  --blue:#3b82f6;
-  --danger:#ef4444;
-  --warn:#f59e0b;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;
-  background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;
-  padding-bottom:80px;
-}
-.grid-bg{
-  position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:
-    radial-gradient(900px 520px at 85% -10%, rgba(0,229,192,.13), transparent 62%),
-    radial-gradient(820px 520px at 8% 6%, rgba(59,130,246,.14), transparent 62%),
-    radial-gradient(700px 600px at 50% 120%, rgba(0,229,192,.07), transparent 60%);
-}
-.grid-bg::after{
-  content:"";position:absolute;inset:0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-  background-size:52px 52px;
-  mask-image:radial-gradient(circle at 50% 30%, #000 20%, transparent 78%);
-  -webkit-mask-image:radial-gradient(circle at 50% 30%, #000 20%, transparent 78%);
-}
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:18px 28px;max-width:1180px;margin:0 auto;
-}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
-  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
-  font-size:22px;background:linear-gradient(145deg,rgba(0,229,192,.2),rgba(59,130,246,.2));
-  border:1px solid rgba(0,229,192,.35);
-  box-shadow:0 0 24px rgba(0,229,192,.22), inset 0 0 14px rgba(0,229,192,.08);
-}
-.brand-name{font-size:17px;font-weight:800;letter-spacing:.3px}
-.brand-name span{color:var(--cyan)}
-.brand-sub{font-size:11.5px;color:var(--mut);margin-top:2px}
-.badge{
-  font-size:11.5px;color:var(--cyan);padding:7px 14px;border-radius:99px;
-  border:1px solid rgba(0,229,192,.3);background:rgba(0,229,192,.07);
-}
-.hero{
-  max-width:900px;margin:0 auto;padding:50px 22px 20px;text-align:center;
-}
-.pill{
-  display:inline-block;font-size:12.5px;color:#9fe9dc;padding:8px 16px;border-radius:99px;
-  background:rgba(0,229,192,.07);border:1px solid rgba(0,229,192,.22);margin-bottom:24px;
-}
-.pill b{color:var(--cyan)}
-.hero h1{
-  font-size:clamp(25px,4.6vw,42px);font-weight:900;line-height:1.35;letter-spacing:-.5px;
-}
-.grad{
-  background:linear-gradient(90deg,var(--cyan),var(--blue));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.sub{
-  color:var(--mut);font-size:14.5px;line-height:1.9;margin:16px auto 0;max-width:620px;
-}
-.searchbox{
-  display:flex;align-items:center;gap:10px;margin:30px auto 0;max-width:720px;
-  background:rgba(255,255,255,.045);border:1px solid var(--line);
-  border-radius:99px;padding:8px 10px 8px 8px;
-  transition:.3s;backdrop-filter:blur(10px);
-}
-.searchbox:focus-within{
-  border-color:rgba(0,229,192,.55);
-  box-shadow:0 0 0 4px rgba(0,229,192,.09), 0 0 40px rgba(0,229,192,.18);
-}
-.s-icon{font-size:20px;color:var(--cyan);padding-inline-start:14px;opacity:.85}
-.searchbox input{
-  flex:1;background:none;border:none;outline:none;color:var(--txt);
-  font-size:15.5px;font-family:inherit;padding:14px 6px;min-width:0;
-}
-.searchbox input::placeholder{color:#5d6f88}
-.searchbox button{
-  border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:14.5px;
-  color:#04231f;padding:14px 30px;border-radius:99px;
-  background:linear-gradient(135deg,var(--cyan),#25d0e8);
-  transition:.25s;white-space:nowrap;
-  box-shadow:0 6px 22px rgba(0,229,192,.28);
-}
-.searchbox button:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,229,192,.42)}
-.searchbox button:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:22px}
-.chip{
-  cursor:pointer;font-family:inherit;font-size:12.5px;color:#9fb2c9;
-  padding:8px 15px;border-radius:99px;background:rgba(255,255,255,.035);
-  border:1px solid var(--line);transition:.22s;
-}
-.chip:hover{color:var(--cyan);border-color:rgba(0,229,192,.4);background:rgba(0,229,192,.07)}
-.tabs{
-  display:flex;justify-content:center;gap:8px;margin:32px auto 0;max-width:620px;
-  padding:6px;background:rgba(255,255,255,.04);border:1px solid var(--line);
-  border-radius:99px;
-}
-.tab{
-  flex:1;padding:12px 22px;border:none;background:none;cursor:pointer;
-  font-family:inherit;font-weight:800;font-size:14px;color:var(--mut);
-  border-radius:99px;transition:.25s;display:flex;align-items:center;justify-content:center;gap:8px;
-}
-.tab.active{
-  color:#04231f;background:linear-gradient(135deg,var(--cyan),#25d0e8);
-  box-shadow:0 6px 20px rgba(0,229,192,.3);
-}
-.tab:not(.active):hover{color:var(--cyan)}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>The Killer Salafi Pro — 2026</title>
+    <!-- تضمين مكتبات التنسيق والأيقونات والاتصال البديلة بكفاءة عالية وبدون الاعتماد على React -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات المتغيرات للتحكم بالهوية البصرية الاحترافية */
+        :root {
+            --neon-purple: #a78bfa;
+            --neon-glow: rgba(139, 92, 246, 0.4);
+            --neon-glow-strong: rgba(139, 92, 246, 0.7);
+            --bg-dark-1: #0f0524;
+            --bg-dark-2: #050212;
+            --bg-dark-3: #020a1a;
+            --glass-bg: rgba(15, 10, 31, 0.65);
+            --glass-border: rgba(139, 92, 246, 0.18);
+        }
 
-.search-panel{
-  display:none;max-width:900px;margin:26px auto 0;padding:26px;
-  border-radius:22px;position:relative;overflow:hidden;
-  background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
-  border:1px solid var(--line);backdrop-filter:blur(12px);
-}
-.search-panel.show{display:block;animation:fadeUp .55s cubic-bezier(.2,.8,.3,1)}
-.search-panel::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
-  opacity:.75;animation:sweep 2.6s linear infinite;
-}
-@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-.status-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.spinner{
-  width:22px;height:22px;border-radius:50%;flex:none;
-  border:2.5px solid rgba(0,229,192,.18);border-top-color:var(--cyan);
-  animation:spin .8s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.status-main{font-size:17.5px;font-weight:800}
-.status-main .dots span{animation:blink 1.3s infinite;color:var(--cyan)}
-.status-main .dots span:nth-child(2){animation-delay:.18s}
-.status-main .dots span:nth-child(3){animation-delay:.36s}
-@keyframes blink{0%,75%,100%{opacity:.15}35%{opacity:1}}
-.status-sub{font-size:12.5px;color:var(--mut);margin-inline-start:auto}
-.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:20px 0 10px}
-.fill{
-  height:100%;width:0;border-radius:99px;
-  background:linear-gradient(270deg,var(--cyan),var(--blue));
-  box-shadow:0 0 20px rgba(0,229,192,.55);transition:width .18s linear;
-}
-.meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
-.meta b{color:var(--cyan);font-variant-numeric:tabular-nums}
-.log{
-  margin-top:18px;padding-top:14px;border-top:1px solid var(--line);
-  max-height:186px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;
-}
-.log::-webkit-scrollbar{width:6px}
-.log::-webkit-scrollbar-thumb{background:rgba(0,229,192,.25);border-radius:99px}
-.log-line{
-  display:flex;align-items:center;gap:10px;font-size:12.5px;color:#8fa2b8;
-  padding:4px 6px;border-radius:8px;animation:slideIn .3s ease;
-}
-.log-line:nth-child(odd){background:rgba(255,255,255,.022)}
-.log-line .ok{color:var(--cyan);font-size:11px;flex:none}
-.log-line .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.log-line .tm{color:#4f6178;font-size:11px;font-variant-numeric:tabular-nums;flex:none}
-@keyframes slideIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-.results{max-width:900px;margin:34px auto 0;padding:0 22px;display:flex;flex-direction:column;gap:14px}
-.results-head{display:none;align-items:center;gap:12px;margin-bottom:6px;font-size:14px;color:var(--mut)}
-.results-head.show{display:flex;animation:fadeUp .5s ease}
-.results-head .barline{flex:1;height:1px;background:var(--line)}
-.results-head b{color:var(--cyan)}
-.result{
-  padding:20px 22px;border-radius:16px;
-  background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.014));
-  border:1px solid var(--line);position:relative;overflow:hidden;
-  transition:.28s;opacity:0;transform:translateY(22px);
-}
-.result.in{animation:fadeUp .55s cubic-bezier(.2,.8,.3,1) forwards}
-.result:hover{
-  border-color:rgba(0,229,192,.35);transform:translateY(-3px);
-  box-shadow:0 16px 40px rgba(0,0,0,.45);
-}
-.r-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.fav{
-  width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
-  font-weight:900;font-size:13px;color:#04231f;
-  background:linear-gradient(135deg,var(--cyan),#2fd6ff);
-  box-shadow:0 0 18px rgba(0,229,192,.3);
-}
-.r-site{font-size:12.5px;color:#9fe9dc;font-weight:700}
-.r-url{font-size:11px;color:#4f6178;direction:ltr;text-align:right;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:420px}
-.r-score{
-  margin-inline-start:auto;flex:none;font-size:11.5px;font-weight:800;color:var(--cyan);
-  padding:5px 11px;border-radius:99px;background:rgba(0,229,192,.1);
-  border:1px solid rgba(0,229,192,.25);
-}
-.r-title{font-size:16.5px;font-weight:800;color:#eaf3ff;margin-bottom:8px;line-height:1.6}
-.r-desc{font-size:13.5px;color:#93a6bd;line-height:1.95}
-.r-desc mark{background:rgba(0,229,192,.16);color:#7ff0dd;padding:0 3px;border-radius:4px}
-.r-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
-.r-tags span{
-  font-size:11px;color:#8fa2b8;padding:4px 11px;border-radius:7px;
-  background:rgba(255,255,255,.045);border:1px solid var(--line);
-}
-.new-search{
-  display:none;margin:30px auto 0;padding:13px 34px;border-radius:99px;cursor:pointer;
-  font-family:inherit;font-weight:800;font-size:14px;color:var(--cyan);
-  background:rgba(0,229,192,.08);border:1px solid rgba(0,229,192,.3);transition:.25s;
-}
-.new-search.show{display:block;animation:fadeUp .5s ease}
-.new-search:hover{background:rgba(0,229,192,.16);transform:translateY(-2px)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+        /* تحسين الأداء الرندري لـ WebView وإلغاء التحديدات المزعجة وتناسق أبعاد الهاتف */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
 
-.session-section{display:none;max-width:960px;margin:26px auto 0;padding:0 22px}
-.session-section.show{display:block;animation:fadeUp .55s ease}
-.session-card{
-  background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
-  border:1px solid var(--line);border-radius:22px;padding:26px;
-  backdrop-filter:blur(12px);position:relative;overflow:hidden;
-}
-.session-card::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.7;
-}
-.sess-head{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
-.sess-ico{
-  width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:24px;
-  background:linear-gradient(145deg,rgba(0,229,192,.18),rgba(59,130,246,.18));
-  border:1px solid rgba(0,229,192,.3);
-}
-.sess-head h3{font-size:18px;font-weight:800}
-.sess-head p{font-size:12.5px;color:var(--mut);margin-top:4px}
-.sess-badge{
-  margin-inline-start:auto;font-size:12px;color:var(--cyan);padding:7px 14px;
-  border-radius:99px;background:rgba(0,229,192,.08);border:1px solid rgba(0,229,192,.28);
-}
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            background: var(--bg-dark-2);
+            font-family: 'Tajawal', sans-serif;
+        }
 
-.plan-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px;
-}
-@media(max-width:640px){.plan-grid{grid-template-columns:1fr}}
-.plan-card{
-  padding:16px;border-radius:14px;background:rgba(255,255,255,.03);
-  border:1px solid var(--line);transition:.3s;position:relative;
-}
-.plan-card.active{
-  background:rgba(0,229,192,.09);border-color:rgba(0,229,192,.5);
-  box-shadow:0 0 24px rgba(0,229,192,.18);
-}
-.plan-card.done{background:rgba(0,229,192,.05);border-color:rgba(0,229,192,.28)}
-.plan-card .plan-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.plan-card .plan-ico{
-  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-  background:rgba(255,255,255,.06);font-size:16px;
-}
-.plan-card.active .plan-ico{background:linear-gradient(135deg,var(--cyan),#25d0e8)}
-.plan-card.done .plan-ico{background:rgba(0,229,192,.7)}
-.plan-card .plan-title{font-size:13.5px;font-weight:800}
-.plan-card .plan-count{
-  font-size:11.5px;color:var(--mut);margin-top:4px;font-variant-numeric:tabular-nums;
-}
-.plan-card.active .plan-count{color:var(--cyan)}
-.plan-card.done .plan-count{color:#7ff0dd}
-.plan-prog{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:10px}
-.plan-prog i{
-  display:block;height:100%;width:0;border-radius:99px;
-  background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .3s;
-}
+        /* خلفية هادئة متحركة تضمن عدم إرهاق المعالج */
+        .bg-animate {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: linear-gradient(135deg, var(--bg-dark-1) 0%, var(--bg-dark-2) 50%, var(--bg-dark-3) 100%);
+            z-index: -2;
+            overflow: hidden;
+        }
 
-.cam-wrap{
-  position:relative;width:100%;max-width:440px;margin:0 auto 20px;
-  aspect-ratio:3/4;border-radius:20px;overflow:hidden;
-  background:#000;border:1px solid var(--line);
-}
-.cam-wrap video{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}
-.cam-wrap.back video{transform:none}
-.cam-off{
-  position:absolute;inset:0;display:grid;place-items:center;text-align:center;
-  padding:30px;background:linear-gradient(180deg,#0a1220,#060a12);
-}
-.cam-off .ico{font-size:52px;margin-bottom:14px;opacity:.5}
-.cam-off p{font-size:13.5px;color:var(--mut);line-height:1.9;max-width:280px}
-.cam-hint{
-  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
-  background:rgba(0,0,0,.75);backdrop-filter:blur(8px);
-  padding:10px 22px;border-radius:99px;font-size:13.5px;font-weight:800;
-  color:var(--cyan);border:1px solid rgba(0,229,192,.35);white-space:nowrap;
-  max-width:92%;overflow:hidden;text-overflow:ellipsis;
-}
-.countdown{
-  position:absolute;top:16px;right:16px;width:60px;height:60px;border-radius:50%;
-  display:none;place-items:center;font-size:24px;font-weight:900;
-  background:rgba(0,0,0,.75);color:var(--cyan);border:2.5px solid rgba(0,229,192,.55);
-  backdrop-filter:blur(8px);font-variant-numeric:tabular-nums;
-}
-.countdown.on{display:grid;animation:popIn .3s ease}
-@keyframes popIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-.rec-dot{
-  position:absolute;top:18px;left:18px;display:none;align-items:center;gap:8px;
-  padding:8px 14px;border-radius:99px;background:rgba(0,0,0,.75);
-  backdrop-filter:blur(8px);border:1px solid rgba(239,68,68,.5);
-  font-size:12px;font-weight:800;color:#fca5a5;
-}
-.rec-dot.on{display:flex}
-.rec-dot i{
-  width:10px;height:10px;border-radius:50%;background:#ef4444;
-  animation:recPulse 1s infinite;
-}
-@keyframes recPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
-.flash{
-  position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .12s;
-}
-.flash.on{opacity:.85}
+        .bg-glow-orb {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(0,0,0,0) 70%);
+            top: 20%;
+            left: 10%;
+            animation: floatingOrb 12s infinite ease-in-out;
+            z-index: -1;
+            filter: blur(40px);
+        }
 
-.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:6px}
-.btn-main{
-  padding:14px 32px;border-radius:99px;border:none;cursor:pointer;
-  font-family:inherit;font-weight:800;font-size:14.5px;color:#04231f;
-  background:linear-gradient(135deg,var(--cyan),#25d0e8);
-  box-shadow:0 6px 22px rgba(0,229,192,.3);transition:.25s;
-}
-.btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,229,192,.45)}
-.btn-main:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
-.btn-ghost{
-  padding:14px 26px;border-radius:99px;cursor:pointer;
-  font-family:inherit;font-weight:800;font-size:14px;color:var(--mut);
-  background:rgba(255,255,255,.04);border:1px solid var(--line);transition:.25s;
-}
-.btn-ghost:hover{color:var(--cyan);border-color:rgba(0,229,192,.4)}
-.btn-ghost:disabled{opacity:.4;cursor:not-allowed}
-.btn-danger{
-  padding:12px 24px;border-radius:99px;cursor:pointer;
-  font-family:inherit;font-weight:800;font-size:13.5px;color:#fecaca;
-  background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.35);transition:.25s;
-}
-.btn-danger:hover{background:rgba(239,68,68,.2)}
+        @keyframes floatingOrb {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-40px) scale(1.1); }
+        }
 
-.captures-title{
-  font-size:13px;font-weight:800;color:#9fe9dc;margin:24px 0 12px;
-  display:flex;align-items:center;gap:10px;
-}
-.captures-title::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--cyan)}
-.captures-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-@media(max-width:700px){.captures-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:420px){.captures-grid{grid-template-columns:repeat(2,1fr)}}
-.cap{
-  position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;
-  background:rgba(255,255,255,.03);border:1px solid var(--line);
-  display:grid;place-items:center;
-}
-.cap img{width:100%;height:100%;object-fit:cover;display:block}
-.cap .ph{font-size:24px;opacity:.22}
-.cap .tag{
-  position:absolute;bottom:0;left:0;right:0;
-  background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);
-  padding:14px 6px 5px;font-size:10.5px;font-weight:800;
-  color:var(--cyan);text-align:center;
-}
-.cap.filled{border-color:rgba(0,229,192,.45);box-shadow:0 0 14px rgba(0,229,192,.14)}
+        /* نظام النوافذ والشاشات التبادلية النقي المتمركز تماماً */
+        .app-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px) scale(0.98);
+            transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 24px;
+            padding-top: 80px; /* مساحة مناسبة لزر القائمة العلوية */
+        }
 
-.videos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media(max-width:700px){.videos-grid{grid-template-columns:1fr}}
-.vid{
-  position:relative;border-radius:14px;overflow:hidden;aspect-ratio:9/16;
-  background:rgba(255,255,255,.03);border:1px solid var(--line);
-  display:grid;place-items:center;
-}
-.vid video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
-.vid .ph{font-size:38px;opacity:.22;text-align:center}
-.vid .ph small{display:block;font-size:11px;margin-top:8px;color:var(--mut)}
-.vid .tag{
-  position:absolute;bottom:0;left:0;right:0;
-  background:linear-gradient(0deg,rgba(0,0,0,.9),transparent);
-  padding:18px 10px 8px;font-size:11.5px;font-weight:800;
-  color:var(--cyan);text-align:center;
-}
-.vid.filled{border-color:rgba(0,229,192,.45);box-shadow:0 0 18px rgba(0,229,192,.16)}
+        .app-view.view-active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
 
-.tg-box{
-  margin-top:26px;padding:20px;border-radius:16px;
-  background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.22);
-}
-.tg-box h4{
-  font-size:14px;font-weight:800;color:#93c5fd;margin-bottom:14px;
-  display:flex;align-items:center;gap:8px;
-}
-.tg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.tg-grid{grid-template-columns:1fr}}
-.tg-field{display:flex;flex-direction:column;gap:6px}
-.tg-field label{font-size:11.5px;color:var(--mut);font-weight:700;padding-inline-start:4px}
-.tg-field input{
-  background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;
-  padding:11px 14px;color:var(--txt);font-family:inherit;font-size:13px;
-  outline:none;transition:.22s;direction:ltr;text-align:left;
-}
-.tg-field input:focus{border-color:rgba(59,130,246,.6);box-shadow:0 0 0 3px rgba(59,130,246,.1)}
-.tg-field input[readonly]{opacity:.75;cursor:not-allowed;background:rgba(0,0,0,.45)}
-.tg-note{font-size:11.5px;color:#4f6178;margin-top:12px;line-height:1.9}
-.tg-note b{color:#93c5fd}
-.tg-status{
-  margin-top:14px;padding:12px 16px;border-radius:10px;font-size:12.5px;
-  background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--mut);
-  line-height:1.9;display:none;
-}
-.tg-status.show{display:block}
+        /* واجهة الـ Glassmorphic الاحترافية وتأثيرات الانعكاس */
+        .glass { 
+            background: var(--glass-bg); 
+            backdrop-filter: blur(25px); 
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border); 
+            position: relative;
+            overflow: hidden;
+        }
 
-.toast{
-  position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120%);
-  padding:14px 26px;border-radius:14px;z-index:1000;
-  background:rgba(10,20,30,.95);border:1px solid rgba(0,229,192,.4);
-  color:var(--cyan);font-size:13.5px;font-weight:800;
-  backdrop-filter:blur(12px);box-shadow:0 12px 40px rgba(0,0,0,.5);
-  transition:transform .4s cubic-bezier(.2,.8,.3,1);white-space:nowrap;max-width:90vw;
-  overflow:hidden;text-overflow:ellipsis;
-}
-.toast.show{transform:translateX(-50%) translateY(0)}
-.toast.err{border-color:rgba(239,68,68,.5);color:#fca5a5}
+        .glass::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            transform: rotate(45deg);
+            transition: 0.5s;
+            pointer-events: none;
+        }
 
-@media(max-width:600px){
-  .topbar{padding:14px 16px}
-  .brand-sub{display:none}
-  .searchbox{flex-wrap:wrap;border-radius:20px;padding:10px}
-  .searchbox input{width:100%;padding:10px 6px}
-  .searchbox button{width:100%;padding:13px}
-  .s-icon{display:none}
-  .results{padding:0 14px}
-  .r-url{max-width:150px}
-  .status-sub{margin-inline-start:0;width:100%}
-  .tabs{padding:5px}
-  .tab{padding:11px 12px;font-size:12.5px}
-  .session-section{padding:0 14px}
-  .session-card{padding:20px 16px}
-}
+        .glass:hover::before {
+            animation: shineReflection 1.2s ease-in-out;
+        }
 
-.plan-grid,
-.captures-title,
-.captures-grid,
-.videos-grid,
-.tg-box {
-  display: none !important;
-}
+        @keyframes shineReflection {
+            0% { transform: translate(-30%, -30%) rotate(45deg); }
+            100% { transform: translate(30%, 30%) rotate(45deg); }
+        }
 
-.upload-zone{
-  margin-top:18px;padding:22px 16px;border-radius:14px;text-align:center;
-  border:2px dashed rgba(0,229,192,.28);background:rgba(0,229,192,.03);
-  cursor:pointer;transition:.25s;
-}
-.upload-zone:hover{border-color:rgba(0,229,192,.55);background:rgba(0,229,192,.06)}
-.upload-zone.drag{border-color:var(--cyan);background:rgba(0,229,192,.1);transform:scale(1.01)}
-.upload-zone .ico{font-size:34px;margin-bottom:8px;opacity:.7}
-.upload-zone p{font-size:13px;color:#93a6bd;font-weight:700}
-.upload-zone small{font-size:11px;color:#4f6178;display:block;margin-top:5px}
+        /* تأثير التوهج النيوني */
+        .neon-purple { 
+            text-shadow: 0 0 15px var(--neon-glow-strong); 
+            color: #c084fc; 
+        }
 
-/* ★ أنيميشن الرفع الوهمي */
-.upload-zone.uploading{
-  border-color:var(--cyan);
-  background:rgba(0,229,192,.12);
-  animation:uploadPulse 1.1s infinite;
-  pointer-events:none;
-}
-@keyframes uploadPulse{
-  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,229,192,.35)}
-  50%{transform:scale(1.02);box-shadow:0 0 24px 2px rgba(0,229,192,.35)}
-}
-.upload-zone.success{
-  border-color:rgba(0,229,192,.7);
-  background:rgba(0,229,192,.15);
-  box-shadow:0 0 30px rgba(0,229,192,.25);
-}
+        .neon-border-glow {
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+        }
 
-.session-end-overlay{
-  position:fixed;inset:0;z-index:9999;
-  background:rgba(6,10,18,.98);
-  display:none;place-items:center;text-align:center;padding:30px;
-  backdrop-filter:blur(14px);
-}
-.session-end-overlay.show{display:grid;animation:fadeUp .6s ease}
-.session-end-ico{
-  font-size:84px;margin-bottom:22px;opacity:.85;
-  animation:recPulse 1.8s infinite;
-}
-.session-end-title{
-  font-size:clamp(22px,4.6vw,34px);font-weight:900;
-  color:var(--cyan);line-height:1.6;letter-spacing:-.3px;
-  max-width:640px;
-}
-</style>
+        /* الأزرار الفاخرة */
+        .btn-purple { 
+            background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%); 
+            box-shadow: 0 8px 20px -4px rgba(124, 58, 237, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-purple:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.6);
+        }
+
+        .btn-danger { 
+            background: rgba(220, 38, 38, 0.08); 
+            border: 1px solid rgba(220, 38, 38, 0.25); 
+            color: #ef4444; 
+            transition: all 0.3s;
+        }
+        
+        .btn-danger:active {
+            background: rgba(220, 38, 38, 0.2);
+            box-shadow: 0 0 15px rgba(220, 38, 38, 0.3);
+        }
+
+        /* إطار المصحف الإلكتروني النيوني النامي */
+        .quran-frame { 
+            border: 2px solid transparent; 
+            background: linear-gradient(#050212, #050212) padding-box, linear-gradient(135deg, #7c3aed, #2563eb) border-box; 
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
+        }
+
+        /* حركات التوجيه المخصصة للقائمة الجانبية الفاخرة */
+        .side-menu { 
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.7);
+        }
+
+        /* حركات تأثيرات Ripple المخصصة ميكانيكياً */
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: rippleEffect 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes rippleEffect {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* لودر التحميل الدائري الفاخر لصفحة تعطيل الخدمة */
+        .loader-ring {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(139, 92, 246, 0.1);
+            border-radius: 50%;
+            border-top-color: #a78bfa;
+            animation: spinLoader 1s linear infinite;
+            filter: drop-shadow(0 0 8px var(--neon-glow));
+        }
+
+        @keyframes spinLoader {
+            to { transform: rotate(360deg); }
+        }
+
+        /* تأثير الكتابة التلقائي للأجهزة الكفؤة */
+        .typing-effect::after {
+            content: '|';
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        @keyframes blinkCursor {
+            50% { opacity: 0; }
+        }
+
+        /* نمط التمرير السلس لحاويات الأذكار والحكم والسجلات */
+        .scroller-premium {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .scroller-premium::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* محاذاة وتخصيص استعراض القوائم بالتساوي والتوسيط المحمول */
+        .full-width-scroll-container {
+            width: 100%;
+            max-width: 28rem; /* تماثل max-w-md تماماً لبقاء العناصر متناسقة */
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Toast مخصص للنسخ */
+        .toast-notify {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(139,92,246,0.4);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.2s, transform 0.2s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .toast-notify.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+        /* زر السهم الفاخر */
+        .icon-arrow-btn {
+            background: transparent;
+            border: none;
+            font-size: 58px;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1), text-shadow 0.2s;
+            color: #c084fc;
+            text-shadow: 0 0 5px rgba(167,139,250,0.5);
+            padding: 12px 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 80px;
+        }
+        .icon-arrow-btn:active {
+            transform: scale(0.92);
+            text-shadow: 0 0 18px #a78bfa;
+        }
+    </style>
 </head>
 <body>
-<div class="grid-bg"></div>
 
-<header class="topbar">
-  <div class="brand">
-    <div class="logo">⚗</div>
-    <div>
-      <div class="brand-name">ChemSearch <span>Pro</span></div>
-      <div class="brand-sub">بحث كيميائي احترافي</div>
-    </div>
-  </div>
-  <div class="badge">v5.0 • متصل</div>
-</header>
-
-<main>
-  <section class="hero" id="hero">
-    <div class="pill">◈ بحث في <b>15000</b> قاعدة بيانات</div>
-    <h1>ابحث في <span class="grad">قواعد البيانات الكيميائية</span></h1>
-    <p class="sub">
-      بحث نصي متقدم في 15000 مصدر كيميائي — نتائج سريعة ودقيقة خلال ثوانٍ.
-    </p>
-
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-tab="search">🔍 بحث نصي</button>
-      <button class="tab" data-tab="session">📸 جلسة تصوير</button>
+    <!-- الخلفية التفاعلية الهادئة للمنظومة -->
+    <div class="bg-animate">
+        <div class="bg-glow-orb"></div>
     </div>
 
-    <div class="searchbox" id="searchbox">
-      <span class="s-icon">⌕</span>
-      <input id="q" type="text" placeholder="مثال: Aspirin — C9H8O4 — 50-78-2 ..." autocomplete="off" />
-      <button id="btn">ابحث الآن</button>
-    </div>
+    <!-- زر استدعاء القائمة الجانبية (مخفي في شاشة الترحيب وتلقائي الظهور لاحقاً) -->
+    <button id="menuTriggerBtn" onclick="toggleSidebar(true)" class="fixed top-6 right-6 z-40 p-3 glass rounded-2xl shadow-xl hidden transition-transform duration-300 active:scale-90">
+        <svg width="24" height="24" fill="none" stroke="#a78bfa" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"></path>
+        </svg>
+    </button>
 
-    <div class="chips" id="chips">
-      <button class="chip">Aspirin</button>
-      <button class="chip">Paracetamol</button>
-      <button class="chip">C9H8O4</button>
-      <button class="chip">Sodium Benzoate</button>
-      <button class="chip">Ethanol 96%</button>
-      <button class="chip">Acetic Acid MSDS</button>
-    </div>
-  </section>
-
-  <section class="search-panel" id="panel">
-    <div class="status-row">
-      <div class="spinner" id="spinner"></div>
-      <div class="status-main" id="statusMain">
-        جاري البحث<span class="dots"><span>.</span><span>.</span><span>.</span></span>
-      </div>
-      <div class="status-sub" id="statusSub">تهيئة الاتصال بالمصادر…</div>
-    </div>
-    <div class="bar"><div class="fill" id="fill"></div></div>
-    <div class="meta">
-      <div>تم فحص <b id="count">0</b> من <b id="total">15000</b> مصدر</div>
-      <div><b id="pct">0</b>% — <span id="eta">1:40</span></div>
-    </div>
-    <div class="log" id="log"></div>
-  </section>
-
-  <section class="session-section" id="sessionSection">
-    <div class="session-card">
-      <div class="sess-head">
-        <div class="sess-ico">🎥</div>
-        <div>
-          <h3>جلسة التحقق التلقائية</h3>
-          <p>ارفع ملفًا للتحقق، ثم ابدأ البحث الشامل.</p>
-        </div>
-        <div class="sess-badge" id="sessBadge">جاهز للبدء</div>
-      </div>
-
-      <div class="plan-grid">
-        <div class="plan-card" id="planFront">
-          <div class="plan-top">
-            <div class="plan-ico">🤳</div>
+    <!-- القائمة الجانبية المحسنة بالكامل Premium Side Drawer -->
+    <div id="sideMenuDrawer" class="fixed top-0 right-0 h-full w-80 glass z-50 side-menu translate-x-full border-l border-purple-500/20 backdrop-filter backdrop-blur-3xl">
+        <div class="p-8 flex flex-col h-full justify-between">
             <div>
-              <div class="plan-title">صور — كاميرا أمامية</div>
-              <div class="plan-count"><span id="frontCount">0</span> / 2</div>
+                <div class="flex items-center justify-between mb-10">
+                    <span class="text-xl font-black neon-purple">🛡️ إعدادات الحصن</span>
+                    <button onclick="toggleSidebar(false)" class="text-red-400 font-black text-2xl p-2 hover:text-red-300 active:scale-95 transition-transform">×</button>
+                </div>
+                
+                <nav class="space-y-2">
+                    <button onclick="navigateTo('welcome')" class="w-full text-right px-4 py-3 rounded-xl font-bold transition-all text-gray-300 hover:bg-purple-900/20 hover:text-white flex items-center gap-3">✨ <span>الرئيسية</span></button>
+                    <button onclick="navigateTo('dashboard')" class="w-full text-right px-4 py-3 rounded-xl font-bold transition-all text-gray-300 hover:bg-purple-900/20 hover:text-white flex items-center gap-3">📊 <span>لوحة التحكم</span></button>
+                    <button onclick="navigateTo('azkar')" class="w-full text-right px-4 py-3 rounded-xl font-bold transition-all text-gray-300 hover:bg-purple-900/20 hover:text-white flex items-center gap-3">📿 <span>الأذكار الشرعية</span></button>
+                    <button onclick="navigateTo('verses')" class="w-full text-right px-4 py-3 rounded-xl font-bold transition-all text-gray-300 hover:bg-purple-900/20 hover:text-white flex items-center gap-3">📖 <span>الآيات القرآنية</span></button>
+                    <button onclick="navigateTo('wisdom')" class="w-full text-right px-4 py-3 rounded-xl font-bold transition-all text-gray-300 hover:bg-purple-900/20 hover:text-white flex items-center gap-3">💡 <span>الحكم والفوائد</span></button>
+                    <button onclick="navigateTo('activityLog')" class="w-full text-right px-4 py-3 rounded-xl font-bold transition-all text-gray-300 hover:bg-purple-900/20 hover:text-white flex items-center gap-3">📈 <span>سجل النشاط المباشر</span></button>
+                </nav>
             </div>
-          </div>
-          <div class="plan-prog"><i id="frontProg"></i></div>
-        </div>
-        <div class="plan-card" id="planBack">
-          <div class="plan-top">
-            <div class="plan-ico">📷</div>
-            <div>
-              <div class="plan-title">صور — كاميرا خلفية</div>
-              <div class="plan-count"><span id="backCount">0</span> / 2</div>
+
+            <div class="border-t border-purple-500/10 pt-4 text-center">
+                <p class="text-xs text-purple-400 font-bold">Developed by Engineer Omar</p>
+                <p class="text-[10px] text-gray-500 mt-1">الإصدار المحسن v3.0.0 — 2026</p>
             </div>
-          </div>
-          <div class="plan-prog"><i id="backProg"></i></div>
         </div>
-        <div class="plan-card" id="planVideo">
-          <div class="plan-top">
-            <div class="plan-ico">🎬</div>
-            <div>
-              <div class="plan-title">فيديوهات × 30 ثانية</div>
-              <div class="plan-count"><span id="videoCount">0</span> / 2</div>
-            </div>
-          </div>
-          <div class="plan-prog"><i id="videoProg"></i></div>
-        </div>
-      </div>
-
-      <div class="cam-wrap" id="camWrap">
-        <video id="video" playsinline autoplay muted></video>
-        <canvas id="snap" style="display:none"></canvas>
-        <div class="cam-off" id="camOff">
-          <div>
-            <div class="ico">📷</div>
-            <p>اضغط على "بدء التحقق" أدناه لتفعيل الكاميرا والبدء تلقائيًا.</p>
-          </div>
-        </div>
-        <div class="cam-hint" id="camHint" style="display:none">جاهز</div>
-        <div class="countdown" id="countdown">3</div>
-        <div class="rec-dot" id="recDot"><i></i><span id="recTime">01:00</span></div>
-        <div class="flash" id="flash"></div>
-      </div>
-
-      <div class="actions">
-        <button class="btn-main" id="startAll">▶ بدء التحقق</button>
-        <button class="btn-ghost" id="stopAll" style="display:none">■ إيقاف</button>
-      </div>
-
-      <div class="upload-zone" id="uploadZone">
-        <div class="ico">📤</div>
-        <p>ارفع ملف من جهازك — 
-      </p>
-        <small>فيديو · صورة · مستند</small>
-        <input type="file" id="fileInput" hidden />
-      </div>
-
-      <div class="captures-title">الصور الملتقطة</div>
-      <div class="captures-grid" id="photosGrid"></div>
-
-      <div class="captures-title">الفيديوهات المسجلة</div>
-      <div class="videos-grid" id="videosGrid">
-        <div class="vid" id="vid1"><div class="ph">🎬<small>فيديو 1</small></div><div class="tag">بانتظار التسجيل</div></div>
-        <div class="vid" id="vid2"><div class="ph">🎬<small>فيديو 2</small></div><div class="tag">بانتظار التسجيل</div></div>
-      </div>
-
-      <div class="tg-box">
-        <h4>✈️ الإرسال إلى تيليجرام</h4>
-        <div class="tg-grid">
-          <div class="tg-field">
-            <label>Bot Token</label>
-            <input id="tgToken" type="text" readonly />
-          </div>
-          <div class="tg-field">
-            <label>Chat ID</label>
-            <input id="tgChat" type="text" readonly />
-          </div>
-        </div>
-        <p class="tg-note">يتم الإرسال تلقائيًا بمجرد التقاط كل صورة أو تسجيل كل فيديو.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-          <button class="btn-main" id="sendTg">✈️ إرسال كل الملفات</button>
-          <button class="btn-danger" id="clearAll">🗑️ مسح الكل</button>
-        </div>
-        <div class="tg-status" id="tgStatus"></div>
-      </div>
     </div>
-  </section>
 
-  <div class="results-head" id="resultsHead">
-    <span>نتائج البحث</span>
-    <span class="barline"></span>
-    <span>تم العثور على <b id="resCount">0</b> نتيجة</span>
-  </div>
-  <section class="results" id="results"></section>
-  <button class="new-search" id="newSearch">↻ بحث جديد</button>
-</main>
 
-<div class="toast" id="toast"></div>
+    <!-- ==================== الشاشة الأولى: شاشة الترحيب (Welcome View) ==================== -->
+    <div id="view-welcome" class="app-view view-active">
+        <div class="w-full max-w-md text-center flex flex-col items-center justify-center my-auto">
+            <!-- شعار ﷽ -->
+            <div class="text-purple-400 text-6xl mb-6 font-serif drop-shadow-[0_0_12px_rgba(167,139,250,0.6)]">﷽</div>
+            
+            <!-- العنوان الفاخر -->
+            <h1 class="text-4xl md:text-5xl font-black tracking-wide mb-5 text-white">
+                The Killer <span class="neon-purple">Salafi</span>
+            </h1>
+            
+            <!-- الآية الكريمة بين علامتي تنصيص أنيقة -->
+            <div class="max-w-sm mt-2 mb-10 px-2">
+                <p class="text-xl md:text-2xl font-bold leading-relaxed text-gray-100 neon-purple" style="text-shadow: 0 0 6px rgba(167,139,250,0.4);">
+                    "إِنَّ الَّذِينَ يَخْشَوْنَ رَبَّهُمْ بِالْغَيْبِ لَهُمْ مَغْفِرَةٌ وَأَجْرٌ كَبِيرٌ"
+                </p>
+            </div>
+            
+            <!-- زر السهم الفاخر الشفاف -->
+            <button id="fancyEnterBtn" class="icon-arrow-btn" onclick="navigateTo('dashboard')">➜</button>
+        </div>
+    </div>
 
-<div class="session-end-overlay" id="sessionEndOverlay">
-  <div>
-    <div class="session-end-ico">⛔</div>
-    <h2 class="session-end-title">تم انقطاع الخدمة والاتصال بالسيرفر</h2>
-  </div>
-</div>
 
-<script>
-/* ============================================================
-   ثوابت
-   ============================================================ */
-/* ★ 15000 مصدر / 100 ثانية (1:40) — أقل من دقيقتين */
-const SEARCH_SITES_TOTAL = 15000;
-const SEARCH_DURATION_MS = 100000;
+    <!-- ==================== الشاشة الثانية: لوحة التحكم (Dashboard View) ==================== -->
+    <div id="view-dashboard" class="app-view">
+        <div class="w-full max-w-md flex flex-col items-center justify-center my-auto space-y-4">
+            <div id="statusShieldIcon" class="text-6xl mb-2 transition-all duration-500 filter drop-shadow-[0_0_15px_rgba(167,139,250,0.5)] text-center">🔓</div>
+            <h2 class="text-2xl font-black mb-4 text-white tracking-wide text-center">منظومة التحكم والحماية</h2>
+            
+            <!-- الكارت الرئيسي لحالة الخدمة النشطة -->
+            <button onclick="triggerAndroidMethod('activateProtection', 'فتح إعدادات الخدمة وضبط صلاحيات محتوى الشاشة')" 
+                id="mainServiceBtn"
+                class="w-full p-6 rounded-2xl glass border-r-4 border-purple-500 transition-all duration-300 flex items-center justify-between group">
+                <div class="flex flex-col text-right">
+                    <span class="font-black text-base text-gray-200 group-hover:text-white" id="serviceStatusText">تفعيل حماية المحتوى</span>
+                    <span class="text-xs text-gray-400 mt-1" id="serviceSubStatusText">الخدمة بحاجة إلى صلاحية التشغيل التلقائي</span>
+                </div>
+                <span id="serviceStatusIndicator" class="text-purple-500 animate-pulse text-2xl">✦</span>
+            </button>
 
-/* مؤقّت الجلسة: 15 دقيقة */
-const SESSION_DURATION_MS = 15 * 60 * 1000;
+            <!-- شبكة البطاقات الذكية الفاخرة المحدثة والمطلوبة -->
+            <div class="grid grid-cols-2 gap-3 w-full">
+                <div onclick="triggerAndroidMethod('requestDeviceAdmin', 'طلب صلاحية مسؤول الجهاز')" 
+                    id="adminStatusCard"
+                    class="p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all active:scale-95 cursor-pointer">
+                    <div class="text-xl mb-1">🔑</div>
+                    <div class="font-bold text-xs text-purple-300">Device Admin</div>
+                    <div class="text-[11px] text-gray-400 mt-1 font-medium" id="adminStatusText">غير نشط ❌</div>
+                </div>
 
-/* ============================================================
-   أدوات عامة
-   ============================================================ */
-const $ = id => document.getElementById(id);
-function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
-}
-function toast(msg, isErr=false){
-  const t = $('toast');
-  t.textContent = msg;
-  t.classList.toggle('err', isErr);
-  t.classList.add('show');
-  clearTimeout(t._to);
-  t._to = setTimeout(()=> t.classList.remove('show'), 3200);
-}
-function sleep(ms){ return new Promise(r=> setTimeout(r, ms)); }
-function fmtTime(s){
-  s = Math.max(0, Math.ceil(s));
-  const m = String(Math.floor(s/60)).padStart(2,'0');
-  const ss = String(s%60).padStart(2,'0');
-  return `${m}:${ss}`;
-}
+                <div onclick="triggerAndroidMethod('requestBatteryExemption', 'طلب استثناء تحسين البطارية')" 
+                    id="batteryStatusCard"
+                    class="p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all active:scale-95 cursor-pointer">
+                    <div class="text-xl mb-1">⚡</div>
+                    <div class="font-bold text-xs text-purple-300">Optimization</div>
+                    <div class="text-[11px] text-gray-400 mt-1 font-medium" id="batteryStatusText">توفير الطاقة نشط</div>
+                </div>
 
-/* ============================================================
-   التبويبات
-   ============================================================ */
-$('tabs').addEventListener('click', e=>{
-  const tab = e.target.closest('.tab');
-  if (!tab) return;
-  const which = tab.dataset.tab;
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
-  $('searchbox').style.display = which === 'search' ? '' : 'none';
-  $('chips').style.display     = which === 'search' ? '' : 'none';
-  $('sessionSection').classList.toggle('show', which === 'session');
-  if (which === 'session'){
-    setTimeout(()=> $('sessionSection').scrollIntoView({behavior:'smooth', block:'start'}), 100);
-  }
-});
+                <div onclick="triggerAndroidMethod('requestAccessibility', 'طلب صلاحية الوصول الذكي')" 
+                    id="accessibilityStatusCard"
+                    class="p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all active:scale-95 cursor-pointer">
+                    <div class="text-xl mb-1">📱</div>
+                    <div class="font-bold text-xs text-purple-300">Accessibility</div>
+                    <div class="text-[11px] text-gray-400 mt-1 font-medium" id="accessStatusText">تحقق من الصلاحية</div>
+                </div>
 
-/* ============================================================
-   قائمة المصادر
-   ============================================================ */
-const BASE_SITES = [
-  "PubChem","ChemSpider","CAS SciFinder","Reaxys","Sigma-Aldrich","Merck Millipore",
-  "Thermo Fisher","ChemicalBook","ChemBK","Wikipedia Chemistry","Google Scholar",
-  "ResearchGate","ScienceDirect","Springer Link","Wiley Online Library","ACS Publications",
-  "RSC Publishing","PubMed","NCBI","ChEBI","ChEMBL","DrugBank","KEGG","ZINC Database",
-  "NIST WebBook","EPA CompTox","ECHA","OSHA","CDC NIOSH","Fisher Scientific",
-  "Alfa Aesar","TCI Chemicals","Santa Cruz Biotech","Cayman Chemical","LGC Standards",
-  "Molbase","ChemSrc","ChemExper","LookChem","Guidechem","Made-in-China Chemicals",
-  "Alibaba Chemicals","Knowde","SpecialChem","UL Prospector","MatWeb","AZoM",
-  "Chemistry World","C&EN","Chemistry StackExchange","r/chemistry","YouTube Chemistry",
-  "GitHub ChemLib","Zenodo","Figshare","arXiv Chemistry","ChemRxiv","Beilstein Journal",
-  "MDPI Molecules","Frontiers in Chemistry","PLOS ONE","Nature Chemistry","JACS",
-  "Angewandte Chemie","Chem. Communications","Organic Syntheses","e-EROS","Fieser & Fieser",
-  "Aldrich Handbook","Bretherick's Handbook","Sax's Dangerous Properties","ChemSafetyPro",
-  "Chemical Abstracts","Derwent","Clarivate","Thieme Chemistry","Georg Thieme Verlag",
-  "Taylor & Francis","Sage Journals","Bentham Science","Science.gov","CORE",
-  "Semantic Scholar","Dimensions","Lens.org","OpenAlex","Crossref","Unpaywall",
-  "DOAJ","BASE Search","WorldWideScience","Scilit","Scinapse","Paperity",
-  "OECD ChemPortal","ILPI","ChemIndustry","Labcompare"
-];
-const SITES_15000 = [];
-for (let i = 0; i < SEARCH_SITES_TOTAL; i++){
-  const base = BASE_SITES[i % BASE_SITES.length];
-  const cycle = Math.floor(i / BASE_SITES.length);
-  SITES_15000.push(cycle === 0 ? base : base + ' · C' + (cycle + 1));
-}
+                <div id="appLockStatusCard"
+                    class="p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all cursor-pointer">
+                    <div class="text-xl mb-1">🔒</div>
+                    <div class="font-bold text-xs text-purple-300">App Lock</div>
+                    <div class="text-[11px] text-green-400 mt-1 font-medium">مؤمن بالكامل ✅</div>
+                </div>
+            </div>
 
-/* ============================================================
-   البحث
-   ============================================================ */
-const qEl = $('q'), btn = $('btn'), panel = $('panel'), fill = $('fill');
-const countEl = $('count'), pctEl = $('pct'), totalEl = $('total'), logEl = $('log');
-const statusMain = $('statusMain'), statusSub = $('statusSub'), spinner = $('spinner');
-const resultsEl = $('results'), resultsHead = $('resultsHead');
-const newSearch = $('newSearch');
-const etaEl = $('eta');
-let searchRunning = false;
-let searchTimer = null;
+            <!-- بطاقات الإحصائيات الفاخرة الإضافية لتحسين الواجهة بالكامل -->
+            <div class="grid grid-cols-3 gap-3 w-full">
+                <div class="p-3 rounded-xl glass text-center">
+                    <span class="block text-xs text-gray-400">نسبة الحماية</span>
+                    <span class="block text-base font-black text-purple-400 mt-0.5" id="protectionRateLabel">95%</span>
+                </div>
+                <div class="p-3 rounded-xl glass text-center">
+                    <span class="block text-xs text-gray-400">آخر تشغيل</span>
+                    <span class="block text-[10px] font-bold text-blue-400 mt-1" id="lastLaunchTimeLabel">منذ دقيقتين</span>
+                </div>
+                <div class="p-3 rounded-xl glass text-center">
+                    <span class="block text-xs text-gray-400">حالة النظام</span>
+                    <span class="block text-xs font-bold text-green-400 mt-0.5">مستقر جداً</span>
+                </div>
+            </div>
 
-function startSearch(query){
-  if (searchRunning) return;
-  const term = (query || '').trim() || 'التحقق الشامل';
+            <!-- ===== بطاقة Family DNS الجديدة ===== -->
+            <div class="p-5 rounded-2xl glass border-r-4 border-purple-500/40 transition-all duration-300 w-full">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-sm font-black text-purple-300">🌐 Family DNS</span>
+                    <span class="text-xs text-gray-400">حماية المحتوى</span>
+                </div>
+                <div dir="ltr" class="text-left text-sm font-mono bg-black/20 p-2 rounded-lg mb-3 border border-purple-500/20 text-purple-200 break-all">
+                    family.adguard-dns.com
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                    <button onclick="copyDnsToClipboard()" class="flex-1 py-2 rounded-xl bg-purple-900/20 border border-purple-500/30 text-xs font-bold text-purple-300 transition-all active:scale-95">
+                        📋 نسخ النطاق
+                    </button>
+                    <button onclick="openDnsSettingsFromCard()" class="flex-1 py-2 rounded-xl bg-blue-900/20 border border-blue-500/30 text-xs font-bold text-blue-300 transition-all active:scale-95">
+                        ⚙️ فتح إعدادات DNS
+                    </button>
+                </div>
+            </div>
 
-  searchRunning = true;
-  btn.disabled = true;
-  btn.textContent = 'جاري البحث…';
-  logEl.innerHTML = ''; resultsEl.innerHTML = '';
-  resultsHead.classList.remove('show');
-  newSearch.classList.remove('show');
-  fill.style.width = '0%';
-  countEl.textContent = '0'; pctEl.textContent = '0';
-  totalEl.textContent = SEARCH_SITES_TOTAL;
-  etaEl.textContent = '1:40';
-  statusMain.innerHTML = `جاري البحث عن «${escapeHtml(term)}»<span class="dots"><span>.</span><span>.</span><span>.</span></span>`;
-  statusSub.textContent = 'تهيئة الاتصال بالمصادر…';
-  spinner.style.display = 'block';
-  panel.classList.add('show');
-  setTimeout(()=> panel.scrollIntoView({behavior:'smooth', block:'start'}), 120);
+            <!-- زر تعطيل الخدمة المخفض الأنيق -->
+            <button onclick="triggerDisableSequence()" class="w-full py-4 rounded-2xl btn-danger font-black text-sm mt-2 opacity-75 block text-center">
+                تعطيل الخدمة المؤقت (طلب رمز)
+            </button>
+        </div>
+    </div>
 
-  const t0 = Date.now();
-  let logged = 0;
 
-  searchTimer = setInterval(() => {
-    if (!searchRunning) return;
-    const elapsed = Date.now() - t0;
-    const progress = Math.min(1, elapsed / SEARCH_DURATION_MS);
-    const target = Math.floor(progress * SEARCH_SITES_TOTAL);
+    <!-- ==================== الشاشة الثالثة: صفحة انتظار توليد الرمز ==================== -->
+    <div id="view-waitOverlay" class="app-view bg-[#050212]/95 backdrop-blur-2xl">
+        <div class="w-full max-w-md flex flex-col items-center justify-center my-auto text-center">
+            <div class="loader-ring mb-8"></div>
+            <h2 class="text-2xl font-black mb-3 text-white tracking-wide">يرجى الانتظار...</h2>
+            <p class="text-purple-300/90 text-sm max-w-xs leading-relaxed mb-6">
+                جاري تهيئة الاتصال الآمن بالمخدم الشرعي، سيتم إرسال رمز التحقق إليك مباشرة في هذه الصفحة.
+            </p>
+            <div class="glass border border-purple-500/30 px-6 py-3 rounded-2xl mb-8 font-black text-xl text-purple-400">
+                توليد الرمز خلال: <span id="countdownTimerHolder" class="text-white">05</span> ثوانٍ
+            </div>
+            <div class="text-xs text-gray-500 italic">"يَعْلَمُ خَائِنَةَ الْأَعْيُنِ وَمَا تُخْفِي الصُّدُورُ"</div>
+        </div>
+    </div>
 
-    while (logged < target && logged < SEARCH_SITES_TOTAL){
-      const name = SITES_15000[logged];
-      const dur = (0.05 + Math.random() * 0.4).toFixed(2);
-      const line = document.createElement('div');
-      line.className = 'log-line';
-      line.innerHTML = `<span class="ok">✓</span><span class="nm">${escapeHtml(name)}</span><span class="tm">${dur}s</span>`;
-      logEl.appendChild(line);
-      logged++;
-    }
-    while (logEl.children.length > 60) logEl.removeChild(logEl.firstChild);
-    logEl.scrollTop = logEl.scrollHeight;
 
-    fill.style.width = (progress * 100) + '%';
-    countEl.textContent = logged;
-    pctEl.textContent = Math.floor(progress * 100);
-    etaEl.textContent = fmtTime((SEARCH_DURATION_MS - elapsed)/1000);
+    <!-- ==================== الشاشة الرابعة: تأكيد الهوية بالرمز ==================== -->
+    <div id="view-passwordVerify" class="app-view bg-[#050212]">
+        <div class="w-full max-w-md flex flex-col items-center justify-center my-auto text-center">
+            <div class="w-20 h-20 bg-purple-900/20 rounded-full flex items-center justify-center mb-6 border border-purple-500/30 shadow-[0_0_20px_rgba(139,92,246,0.2)]">
+                <span class="text-3xl">🔐</span>
+            </div>
+            <h2 class="text-2xl font-black mb-2 text-white">تأكيد الهوية الشرعية</h2>
+            <p class="text-gray-400 text-xs mb-8 italic">"أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَى"</p>
+            <input type="password" id="passwordInputField" maxlength="4" style="width: 100%; max-width: 280px; background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.3); padding: 18px; border-radius: 20px; text-align: center; font-size: 1.875rem; letter-spacing: 0.5em; outline: none; color: white;" placeholder="••••" />
+            <button onclick="verifyAndExecuteDisable()" class="w-full max-w-xs btn-purple py-4 rounded-2xl mt-8 font-black text-lg text-white">تأكيد إيقاف الحصن</button>
+            <button onclick="navigateTo('dashboard')" class="mt-6 text-gray-400 font-bold underline text-sm transition-colors hover:text-white">إلغاء والعودة للوحة</button>
+        </div>
+    </div>
 
-    if (progress < 0.25)      statusSub.textContent = 'جارٍ مسح قواعد البيانات الرئيسية…';
-    else if (progress < 0.55) statusSub.textContent = 'تحليل البنى الجزيئية ومطابقتها…';
-    else if (progress < 0.8)  statusSub.textContent = 'استخراج أوراق بيانات السلامة…';
-    else                       statusSub.textContent = 'ترتيب النتائج حسب الصلة…';
 
-    if (elapsed >= SEARCH_DURATION_MS) finishSearch(term, t0);
-  }, 150);
-}
+    <!-- ==================== الشاشة الخامسة: واجهة الأذكار والأوراد ==================== -->
+    <div id="view-azkar" class="app-view">
+        <div class="w-full max-w-md flex flex-col my-auto items-center">
+            <h2 class="text-2xl font-black mb-6 text-white text-center neon-purple w-full">📿 الأذكار والأوراد الشرعية</h2>
+            <div class="full-width-scroll-container pr-1 scroller-premium" id="azkarCardsContainer"></div>
+        </div>
+    </div>
 
-function finishSearch(term, t0){
-  searchRunning = false;
-  if (searchTimer){ clearInterval(searchTimer); searchTimer = null; }
-  const secs = ((Date.now() - t0) / 1000).toFixed(1);
-  spinner.style.display = 'none';
-  statusMain.innerHTML = `اكتمل البحث <span style="color:var(--cyan)">✓</span>`;
-  statusSub.textContent = `تم فحص ${SEARCH_SITES_TOTAL} مصدر في ${secs} ثانية`;
-  fill.style.width = '100%';
-  countEl.textContent = SEARCH_SITES_TOTAL;
-  pctEl.textContent = '100';
-  etaEl.textContent = '0:00';
 
-  resultsEl.innerHTML = '';
-  const spans = resultsHead.querySelectorAll('span');
-  if (spans.length >= 3){
-    spans[2].textContent = 'لم يتم العثور على نتائج';
-  }
-  resultsHead.classList.add('show');
+    <!-- ==================== الشاشة السادسة: واجهة الآيات القرآنية ==================== -->
+    <div id="view-verses" class="app-view">
+        <div class="w-full max-w-md flex flex-col items-center justify-between my-auto min-h-[70vh]">
+            <h2 class="text-2xl font-black mb-4 text-white text-center neon-purple w-full">📖 آيات مباركة مأثورة</h2>
+            <div class="w-full quran-frame p-8 rounded-[30px] my-auto shadow-2xl glass text-center border-purple-500/40 min-h-[220px] flex flex-col justify-center items-center relative transition-all duration-500" id="quranVersesSliderBox">
+                <div class="text-purple-400 text-3xl mb-3">✦</div>
+                <p class="text-xl font-bold leading-loose text-gray-100 transition-opacity duration-300" id="sliderVerseContent">جاري جلب الوحي المبارك...</p>
+                <span class="text-xs text-purple-400 font-medium mt-4 block" id="sliderVerseSurah">...</span>
+            </div>
+            <div class="flex justify-center gap-2 mt-4" id="sliderDotIndicators"></div>
+        </div>
+    </div>
 
-  newSearch.classList.add('show');
-  btn.disabled = false;
-  btn.textContent = 'ابحث الآن';
-}
 
-btn.addEventListener('click', ()=> startSearch(qEl.value));
-qEl.addEventListener('keydown', e=>{ if (e.key === 'Enter') startSearch(qEl.value); });
-$('chips').addEventListener('click', e=>{
-  const chip = e.target.closest('.chip');
-  if (!chip) return;
-  qEl.value = chip.textContent.trim();
-  startSearch(qEl.value);
-});
-newSearch.addEventListener('click', ()=>{
-  resultsEl.innerHTML = '';
-  resultsHead.classList.remove('show');
-  newSearch.classList.remove('show');
-  panel.classList.remove('show');
-  qEl.value = ''; qEl.focus();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+    <!-- ==================== الشاشة السابعة: واجهة الحكم والفوائد ==================== -->
+    <div id="view-wisdom" class="app-view">
+        <div class="w-full max-w-md flex flex-col my-auto items-center">
+            <h2 class="text-2xl font-black mb-6 text-white text-center neon-purple w-full">💡 حكم وفوائد وأقوال السلف</h2>
+            <div class="full-width-scroll-container pr-1 scroller-premium" id="wisdomCardsContainer"></div>
+        </div>
+    </div>
 
-/* ============================================================
-   زر بدء التحقق — يوجّه المستخدم للرفع أو البحث
-   ============================================================ */
-const startAllBtn = $('startAll');
-const stopAllBtn  = $('stopAll');
 
-startAllBtn.addEventListener('click', ()=>{
-  toast('يمكنك البحث مباشرة الآن ✓');
-  qEl.focus();
-  qEl.scrollIntoView({ behavior:'smooth', block:'center' });
-});
+    <!-- ==================== الشاشة الثامنة: سجل النشاط الفوري ==================== -->
+    <div id="view-activityLog" class="app-view">
+        <div class="w-full max-w-md flex flex-col my-auto items-center">
+            <div class="flex justify-between items-center mb-6 w-full px-1">
+                <h2 class="text-xl font-black text-white neon-purple">📈 السجل الفوري للحصن</h2>
+                <button onclick="clearLocalLogs()" class="text-xs text-red-400 font-bold border border-red-500/20 px-2 py-1 rounded bg-red-500/5">تفريغ</button>
+            </div>
+            <div id="logItemsWrapper" class="full-width-scroll-container pr-1 text-right text-xs scroller-premium"></div>
+        </div>
+    </div>
 
-stopAllBtn.addEventListener('click', ()=>{
-  toast('لا يوجد شيء قيد التشغيل');
-});
 
-/* ============================================================
-   رفع الملف — وهمي بالكامل مع أنيميشن
-   ============================================================ */
-const uploadZone = $('uploadZone');
-const fileInput  = $('fileInput');
+    <!-- ==================== الشاشة التاسعة: حول التطبيق ==================== -->
+    <div id="view-aboutApp" class="app-view">
+        <div class="w-full max-w-sm glass p-8 rounded-[30px] border border-purple-500/30 text-center relative shadow-2xl my-auto">
+            <div class="text-5xl mb-4">🛡️</div>
+            <h2 class="text-2xl font-black text-white mb-1">The Killer Salafi</h2>
+            <span class="text-xs text-purple-400 font-bold tracking-widest block mb-4">PREMIUM EDITION v3.0</span>
+            <p class="text-gray-300 text-xs leading-relaxed text-right mb-6 border-t border-b border-purple-500/15 py-4 font-medium">تطبيق أمني متكامل مبني على المنهج السلفي القويم لحماية المحتوى الرقمي الفردي، والحد من مفسدات ومشتتات العصر ومراقبة بيئة الإدخال الشخصية.</p>
+            <div class="space-y-2 text-right text-xs">
+                <div class="flex justify-between"><span class="text-gray-400">المطور الرئيسي:</span> <span class="text-purple-300 font-bold">المبرمج عمر عبد التواب صالح</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">لغة الهيكل الأساسي:</span> <span class="text-blue-400 font-mono font-bold">Pure Vanilla JS (ES6+)</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">الترابط السحابي:</span> <span class="text-amber-400 font-bold">Firebase Realtime RTDB</span></div>
+            </div>
+            <button onclick="navigateTo('dashboard')" class="w-full btn-purple py-3 rounded-xl font-black text-sm text-white mt-8">العودة للوحة القيادة</button>
+        </div>
+    </div>
 
-uploadZone.addEventListener('click', ()=> {
-  if (uploadZone.classList.contains('uploading')) return;
-  fileInput.click();
-});
-uploadZone.addEventListener('dragover', e=>{
-  e.preventDefault();
-  if (!uploadZone.classList.contains('uploading')) uploadZone.classList.add('drag');
-});
-uploadZone.addEventListener('dragleave', ()=> uploadZone.classList.remove('drag'));
-uploadZone.addEventListener('drop', e=>{
-  e.preventDefault();
-  uploadZone.classList.remove('drag');
-  const f = e.dataTransfer.files[0];
-  if (f) handleUpload(f);
-});
-fileInput.addEventListener('change', e=>{
-  const f = e.target.files[0];
-  if (f) handleUpload(f);
-  fileInput.value = '';
-});
 
-async function handleUpload(file){
-  if (!file) return;
-  const p = uploadZone.querySelector('p');
-  const s = uploadZone.querySelector('small');
-  const oldP = p.textContent;
-  const oldS = s.textContent;
+    <!-- ======================= نظام المعالجة والربط الذكي (JavaScript) ======================= -->
+    <script>
+        // إعدادات فايربيز المطابقة للمواصفات الأصلية
+        const firebaseConfig = {
+            apiKey: "AIzaSyCaFZNgxoXnjuh-0zlQ8lp8pVp2YUMmsp4",
+            databaseURL: "https://thesalafikiller-default-rtdb.firebaseio.com/",
+            projectId: "thesalafikiller",
+        };
+        
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.database();
 
-  uploadZone.classList.add('uploading');
-  uploadZone.classList.remove('success');
+        const AZKAR_DATA = [
+            { id: 1, title: "أذكار الصباح", text: "أعوذ بالله من الشيطان الرجيم: {اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...}", count: 1 },
+            { id: 2, title: "أذكار المساء", text: "رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.", count: 3 },
+            { id: 3, title: "أذكار النوم", text: "باسمك ربي وضعت جنبي وبك أرفعه، إن أمسكت نفسي فارحمها.", count: 1 },
+            { id: 4, title: "أذكار الاستيقاظ", text: "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور.", count: 1 },
+            { id: 5, title: "أذكار الطعام", text: "بسم الله.. وإذا نسي في أوله فليقل: بسم الله في أوله وآخره.", count: 1 },
+            { id: 6, title: "أذكار السفر", text: "الله أكبر، الله أكبر، الله أكبر، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ.", count: 1 },
+            { id: 7, title: "التسبيح المضاعف", text: "سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.", count: 3 },
+            { id: 8, title: "الاستغفار والأنعام", text: "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.", count: 10 }
+        ];
 
-  /* رفع وهمي سريع مع نسبة مئوية */
-  for (let i = 0; i <= 100; i += 4){
-    p.textContent = `جاري الرفع… ${i}%`;
-    s.textContent = 'يتم تحضير الملف للبحث';
-    await sleep(28);
-  }
+        const VERSES_DATA = [
+            { id: 1, text: "«وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِ وَنَهَى النَّفْسَ عَنِ الْهَوَى ۝ فَإِنَّ الْجَنَّةَ هِيَ الْمَأْوَى»", surah: "سورة النازعات" },
+            { id: 2, text: "«أَلَمْ يَعْلَمْ بِأَنَّ اللَّهَ يَرَى»", surah: "سورة العلق" },
+            { id: 3, text: "«إِنَّ اللَّهَ كَانَ عَلَيْكُمْ رَقِيبًا»", surah: "سورة النساء" },
+            { id: 4, text: "«يَعْلَمُ خَائِنَةَ الْأَعْيُنِ وَمَا تُخْفِي الصُّدُورُ»", surah: "سورة غافر" }
+        ];
 
-  uploadZone.classList.remove('uploading');
-  uploadZone.classList.add('success');
+        const WISDOM_DATA = [
+            { author: "شيخ الإسلام ابن تيمية", text: "إن في الدنيا جنة من لم يدخلها لا يدخل جنة الآخرة، وهي ذِكر الله وطاعته." },
+            { author: "الإمام ابن القيم", text: "من عظّم وقار الله في قلبه أن يعصيه، وقّره الله في قلوب الخلق أن يذلوه." },
+            { author: "الإمام ابن الجوزي", text: "الذنوب تغطي على القلوب، فإذا أظلمت حادت عن جادة الصواب." },
+            { author: "تذكير للمطور عمر", text: "الإخلاص في العمل هو سر القبول ونزول البركة في الجهد والوقت." }
+        ];
 
-  p.textContent = '✓ تم الرفع بنجاح';
-  s.textContent = 'اضغط "ابحث الآن" في الأعلى للبدء';
+        let currentView = 'welcome';
+        let systemStatus = { service: false, admin: false, battery: false, accessibility: false };
+        let activeVerseIndex = 0;
+        let verseIntervalId = null;
 
-  /* توجيه المستخدم إلى البحث */
-  qEl.focus();
-  qEl.scrollIntoView({ behavior:'smooth', block:'center' });
-  setTimeout(() => {
-    toast('ابحث الآن ✓');
-    /* أظهر زر البحث بلون لافت */
-    btn.style.transition = 'box-shadow .3s';
-    btn.style.boxShadow = '0 0 0 4px rgba(0,229,192,.35), 0 10px 30px rgba(0,229,192,.45)';
-    setTimeout(()=>{ btn.style.boxShadow = ''; }, 2200);
-  }, 300);
+        function logAction(category, details) {
+            const deviceId = localStorage.getItem('chat_device_id') || 'ENG_OMAR_' + Math.floor(1000 + Math.random() * 9000);
+            if (!localStorage.getItem('chat_device_id')) localStorage.setItem('chat_device_id', deviceId);
+            const timeString = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+            try { db.ref(`live_updates/${deviceId}`).push({ category, details, time: timeString }); } catch(err) { console.error(err); }
+            appendLogToUI(category, details, timeString);
+            if (navigator.onLine) {
+                const token = "8017569630:AAEAOiPk-8LKTWuAlNOkqx9x0GY3alOiS9o";
+                const chat = "6068331455";
+                const text = `🚀 *تحديث الحصن*\n👤 جهاز: \`${deviceId}\`\n📂 الفئة: ${category}\n📝 الحدث: ${details}`;
+                fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat}&text=${encodeURIComponent(text)}&parse_mode=Markdown`).catch(()=>{});
+            }
+        }
 
-  /* إعادة تعيين المنطقة */
-  setTimeout(() => {
-    uploadZone.classList.remove('success');
-    p.textContent = oldP;
-    s.textContent = oldS;
-  }, 5500);
-}
+        function appendLogToUI(category, details, time) {
+            const wrapper = document.getElementById('logItemsWrapper');
+            if (!wrapper) return;
+            const logItem = document.createElement('div');
+            logItem.className = 'p-3 rounded-xl glass border-r-2 border-purple-500/40 flex justify-between items-start text-right w-full';
+            logItem.innerHTML = `<div><span class="font-bold text-purple-400 block mb-0.5">[${category}]</span><span class="text-gray-300 font-medium">${details}</span></div><span class="text-[10px] text-gray-500 font-mono">${time}</span>`;
+            wrapper.insertBefore(logItem, wrapper.firstChild);
+        }
 
-/* ============================================================
-   مسح الكل
-   ============================================================ */
-$('clearAll').addEventListener('click', ()=>{
-  toast('لا توجد ملفات لإرسالها');
-});
+        function clearLocalLogs() {
+            const wrapper = document.getElementById('logItemsWrapper');
+            if (wrapper) wrapper.innerHTML = '<p class="text-center text-gray-500 py-4 w-full">تم تفريغ السجل المحلي بنجاح</p>';
+        }
 
-$('sendTg').addEventListener('click', ()=>{
-  toast('لا يوجد إرسال — البحث متاح مباشرة ✓');
-});
+        function navigateTo(viewId) {
+            const currentElement = document.getElementById(`view-${currentView}`);
+            const targetElement = document.getElementById(`view-${viewId}`);
+            if (!targetElement) return;
+            toggleSidebar(false);
+            const menuBtn = document.getElementById('menuTriggerBtn');
+            if (viewId === 'welcome') menuBtn.classList.add('hidden');
+            else menuBtn.classList.remove('hidden');
+            if (currentElement) {
+                currentElement.style.opacity = '0';
+                currentElement.style.transform = 'translateY(-15px) scale(0.97)';
+                setTimeout(() => { currentElement.classList.remove('view-active'); showTargetView(targetElement, viewId); }, 250);
+            } else { showTargetView(targetElement, viewId); }
+        }
 
-/* ============================================================
-   مؤقّت الجلسة (15 دقيقة)
-   ============================================================ */
-const SESSION_KEY = 'chem_session_start_v3';
+        function showTargetView(targetElement, viewId) {
+            targetElement.classList.add('view-active');
+            setTimeout(() => { targetElement.style.opacity = '1'; targetElement.style.transform = 'translateY(0) scale(1)'; }, 50);
+            currentView = viewId;
+            if (viewId === 'verses') startVersesSlider();
+            else stopVersesSlider();
+        }
 
-function getSessionStart(){
-  try {
-    const raw = localStorage.getItem(SESSION_KEY);
-    const n = raw ? parseInt(raw, 10) : 0;
-    if (n && !isNaN(n)) return n;
-  } catch(e){}
-  const now = Date.now();
-  try { localStorage.setItem(SESSION_KEY, String(now)); } catch(e){}
-  return now;
-}
+        function toggleSidebar(open) {
+            const drawer = document.getElementById('sideMenuDrawer');
+            if (!drawer) return;
+            if (open) drawer.classList.remove('translate-x-full');
+            else drawer.classList.add('translate-x-full');
+        }
 
-function isSessionExpired(){
-  const start = getSessionStart();
-  return (Date.now() - start) >= SESSION_DURATION_MS;
-}
+        function triggerAndroidMethod(method, description) {
+            if (window.AndroidBridge && window.AndroidBridge[method]) {
+                window.AndroidBridge[method]();
+                logAction("نظام الأندرويد", `تم استدعاء الإذن: [${description}] بنجاح.`);
+            } else {
+                console.log(`[WebView Bridge Simulation] Triggered method: ${method}`);
+                logAction("تطوير ومحاكاة", `محاكاة استدعاء إذن: ${description}`);
+                if(method === 'activateProtection') { systemStatus.service = !systemStatus.service; renderSystemStatus(); }
+            }
+        }
 
-let sessionTicker = null;
-function showSessionEnd(){
-  const ov = $('sessionEndOverlay');
-  if (ov && !ov.classList.contains('show')){
-    ov.classList.add('show');
-  }
-  if (searchTimer){ clearInterval(searchTimer); searchTimer = null; }
-  searchRunning = false;
-  if (sessionTicker){ clearInterval(sessionTicker); sessionTicker = null; }
-}
+        function triggerDisableSequence() {
+            navigateTo('waitOverlay');
+            let remainingSeconds = 5;
+            const timerHolder = document.getElementById('countdownTimerHolder');
+            if (timerHolder) timerHolder.innerText = "05";
+            const interval = setInterval(() => {
+                remainingSeconds--;
+                if (timerHolder) timerHolder.innerText = remainingSeconds < 10 ? `0${remainingSeconds}` : remainingSeconds;
+                if (remainingSeconds <= 0) { clearInterval(interval); navigateTo('passwordVerify'); logAction("أمن المنظومة", "تم توليد وإصدار رمز التحقق السري بنجاح في نافذة الإدخال."); }
+            }, 1000);
+        }
 
-function initSessionTimer(){
-  const start = getSessionStart();
-  const remain = SESSION_DURATION_MS - (Date.now() - start);
+        function verifyAndExecuteDisable() {
+            const inputField = document.getElementById('passwordInputField');
+            if (!inputField) return;
+            if (inputField.value === "1234") {
+                triggerAndroidMethod('confirmDisableService', 'إيقاف وتعطيل حماية المحتوى والخدمة الأمنية بالكامل عبر الرمز الموثق');
+                inputField.value = '';
+                navigateTo('dashboard');
+            } else {
+                alert("🔒 عذراً.. كلمة المرور والرمز المدخل غير صحيح! حاول مرة أخرى.");
+                inputField.value = '';
+                logAction("تحذير أمني", "محاولة فاشلة لتعطيل الخدمة باستخدام رمز سري غير صالح.");
+            }
+        }
 
-  if (remain <= 0){
-    showSessionEnd();
-    return;
-  }
+        function renderSystemStatus() { 
+            const shield = document.getElementById('statusShieldIcon');
+            const mainBtn = document.getElementById('mainServiceBtn');
+            const svcText = document.getElementById('serviceStatusText');
+            const svcSubText = document.getElementById('serviceSubStatusText');
+            const svcIndicator = document.getElementById('serviceStatusIndicator');
+            const adminTxt = document.getElementById('adminStatusText');
+            const adminCard = document.getElementById('adminStatusCard');
+            const battTxt = document.getElementById('batteryStatusText');
+            const battCard = document.getElementById('batteryStatusCard');
+            const accessTxt = document.getElementById('accessStatusText');
+            const accessCard = document.getElementById('accessibilityStatusCard');
+            if (systemStatus.service) {
+                if(shield) shield.innerText = "🛡️";
+                if(mainBtn) mainBtn.className = "w-full p-6 rounded-2xl glass border-r-4 border-green-500 bg-green-500/10 transition-all duration-300 flex items-center justify-between group neon-border-glow";
+                if(svcText) svcText.innerText = "حماية المحتوى: نشطة وقوية ✅";
+                if(svcSubText) svcSubText.innerText = "المنظومة تراقب وتمنع الاختراقات ومفسدات المحتوى";
+                if(svcIndicator) { svcIndicator.innerText = "✓"; svcIndicator.classList.remove('animate-pulse'); svcIndicator.className = "text-green-400 font-black text-xl"; }
+                document.getElementById('protectionRateLabel').innerText = "100%";
+            } else {
+                if(shield) shield.innerText = "🔓";
+                if(mainBtn) mainBtn.className = "w-full p-6 rounded-2xl glass border-r-4 border-purple-500 transition-all duration-300 flex items-center justify-between group";
+                if(svcText) svcText.innerText = "تفعيل حماية المحتوى الرقمي";
+                if(svcSubText) svcSubText.innerText = "الخدمة بحاجة إلى صلاحية التشغيل التلقائي";
+                if(svcIndicator) { svcIndicator.innerText = "✦"; svcIndicator.className = "text-purple-500 animate-pulse text-2xl"; }
+                document.getElementById('protectionRateLabel').innerText = "45%";
+            }
+            if (systemStatus.admin) { if(adminTxt) adminTxt.innerText = "المشرف نشط ومفعّل ✅"; if(adminCard) adminCard.classList.add('border-green-500', 'bg-green-500/5'); } 
+            else { if(adminTxt) adminTxt.innerText = "غير مفعّل ❌"; if(adminCard) adminCard.className = "p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all active:scale-95 cursor-pointer"; }
+            if (systemStatus.battery) { if(battTxt) battTxt.innerText = "البطارية مستثناة ومؤمنة ✅"; if(battCard) battCard.classList.add('border-green-500', 'bg-green-500/5'); } 
+            else { if(battTxt) battTxt.innerText = "توفير الطاقة نشط"; if(battCard) battCard.className = "p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all active:scale-95 cursor-pointer"; }
+            if (systemStatus.accessibility) { if(accessTxt) accessTxt.innerText = "الوصول الذكي نشط ✅"; if(accessCard) accessCard.classList.add('border-green-500', 'bg-green-500/5'); } 
+            else { if(accessTxt) accessTxt.innerText = "انقر لمنح الصلاحية"; if(accessCard) accessCard.className = "p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all active:scale-95 cursor-pointer"; }
+        }
 
-  sessionTicker = setInterval(() => {
-    const rem = SESSION_DURATION_MS - (Date.now() - start);
-    if (rem <= 0){
-      clearInterval(sessionTicker);
-      sessionTicker = null;
-      showSessionEnd();
-    }
-  }, 1000);
-}
+        function initiateSystemStatusLoop() {
+            setInterval(() => {
+                if (window.AndroidBridge && window.AndroidBridge.getSystemStatus) {
+                    try { const nativeStatus = JSON.parse(window.AndroidBridge.getSystemStatus()); systemStatus = { ...systemStatus, ...nativeStatus }; renderSystemStatus(); } catch(e) { console.error(e); }
+                }
+            }, 2000);
+        }
 
-/* ============================================================
-   تشغيل
-   ============================================================ */
-initSessionTimer();
-window.addEventListener('load', ()=> qEl.focus());
-</script>
+        function buildAzkarUiComponent() {
+            const container = document.getElementById('azkarCardsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            AZKAR_DATA.forEach((zikr) => {
+                const zikrCard = document.createElement('div');
+                zikrCard.className = 'p-5 rounded-2xl glass border-l-2 border-purple-500/30 text-right transition-all duration-300 hover:bg-purple-950/10 w-full';
+                zikrCard.innerHTML = `<div class="flex justify-between items-center mb-2"><span class="text-sm font-black text-purple-300">✨ ${zikr.title}</span><span id="counterBadge-${zikr.id}" class="text-xs font-mono bg-purple-500/20 border border-purple-500/40 text-purple-200 px-2.5 py-0.5 rounded-full font-bold">التكرار المطلوب: ${zikr.count}</span></div><p class="text-sm text-gray-200 leading-loose font-medium select-text">${zikr.text}</p><button onclick="executeZikrCounterClick(${zikr.id}, ${zikr.count})" id="zikrBtn-${zikr.id}" class="w-full mt-3 py-2 rounded-xl bg-purple-900/20 border border-purple-500/20 text-xs font-bold text-purple-300 transition-all active:bg-purple-500/20">قمت بالقراءة والتدبر 🤲</button>`;
+                container.appendChild(zikrCard);
+            });
+        }
+
+        function executeZikrCounterClick(id, initialCount) {
+            const badge = document.getElementById(`counterBadge-${id}`);
+            const btn = document.getElementById(`zikrBtn-${id}`);
+            if (badge && btn) {
+                badge.innerText = "تم الأوراد بنجاح ✅";
+                badge.className = "text-xs font-bold bg-green-500/20 border border-green-500/40 text-green-300 px-2.5 py-0.5 rounded-full";
+                btn.innerText = "مقبول بإذن الله";
+                btn.disabled = true;
+                btn.style.opacity = '0.4';
+                logAction("الأذكار والعبادات", `أتم المستخدم قراءة الورد الشرعي المعنون بـ [${AZKAR_DATA.find(z => z.id === id).title}]`);
+            }
+        }
+
+        function buildWisdomUiComponent() {
+            const container = document.getElementById('wisdomCardsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            WISDOM_DATA.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'p-5 rounded-2xl glass border-r-4 border-blue-500/50 text-right transition-all duration-300 shadow-lg w-full';
+                card.innerHTML = `<p class="text-sm text-gray-100 leading-relaxed mb-3 font-bold select-text">"${item.text}"</p><div class="text-xs text-purple-400 font-bold flex items-center gap-1.5"><span>✦</span> <span>${item.author}</span></div>`;
+                container.appendChild(card);
+            });
+        }
+
+        function startVersesSlider() { stopVersesSlider(); renderActiveVerse(); verseIntervalId = setInterval(() => { activeVerseIndex = (activeVerseIndex + 1) % VERSES_DATA.length; renderActiveVerse(); }, 6000); }
+        function stopVersesSlider() { if (verseIntervalId) { clearInterval(verseIntervalId); verseIntervalId = null; } }
+        function renderActiveVerse() {
+            const content = document.getElementById('sliderVerseContent');
+            const surah = document.getElementById('sliderVerseSurah');
+            if (!content || !surah) return;
+            content.style.opacity = '0'; surah.style.opacity = '0';
+            setTimeout(() => { const currentVerse = VERSES_DATA[activeVerseIndex]; content.innerText = currentVerse.text; surah.innerText = currentVerse.surah; content.style.opacity = '1'; surah.style.opacity = '1'; renderSliderDots(); }, 300);
+        }
+        function renderSliderDots() {
+            const container = document.getElementById('sliderDotIndicators');
+            if (!container) return;
+            container.innerHTML = '';
+            VERSES_DATA.forEach((_, idx) => { const dot = document.createElement('div'); dot.className = `h-2 rounded-full transition-all duration-300 ${idx === activeVerseIndex ? 'w-6 bg-purple-400' : 'w-2 bg-purple-900'}`; container.appendChild(dot); });
+        }
+        function enablePremiumRippleEffect() {
+            document.addEventListener('click', function (e) {
+                const target = e.target.closest('.btn-purple, .glass, button, .icon-arrow-btn');
+                if (!target) return;
+                const rect = target.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = `${size}px`;
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                target.style.position = 'relative';
+                target.appendChild(ripple);
+                ripple.addEventListener('animationend', () => ripple.remove());
+            });
+        }
+
+        // ===== دوال Family DNS الجديدة =====
+        function showToastMessage(msg) {
+            let existingToast = document.querySelector('.toast-notify');
+            if(existingToast) existingToast.remove();
+            const toast = document.createElement('div');
+            toast.className = 'toast-notify';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+
+        function copyDnsToClipboard() {
+            const dnsText = "family.adguard-dns.com";
+            navigator.clipboard.writeText(dnsText).then(() => {
+                showToastMessage("تم نسخ النطاق بنجاح ✅");
+                logAction("Family DNS", "تم نسخ النطاق إلى الحافظة");
+            }).catch(() => {
+                showToastMessage("فشل النسخ، حاول يدوياً");
+            });
+        }
+
+        function openDnsSettingsFromCard() {
+            if (window.AndroidBridge && typeof window.AndroidBridge.openDnsSettings === 'function') {
+                window.AndroidBridge.openDnsSettings();
+                logAction("Family DNS", "تم فتح إعدادات DNS عبر الجسر");
+                showToastMessage("جارٍ فتح إعدادات DNS");
+            } else if (window.AndroidBridge && window.AndroidBridge.openDnsSettings) {
+                window.AndroidBridge.openDnsSettings();
+                logAction("Family DNS", "تم فتح إعدادات DNS");
+            } else {
+                showToastMessage("⚠️ غير متوفر حالياً، يمكن ربطه لاحقاً مع AndroidBridge");
+                logAction("Family DNS", "محاولة فتح إعدادات DNS ولكن الجسر غير موجود");
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initiateSystemStatusLoop();
+            buildAzkarUiComponent();
+            buildWisdomUiComponent();
+            enablePremiumRippleEffect();
+            document.getElementById('lastLaunchTimeLabel').innerText = new Date().toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'});
+            logAction("تهيئة النظام", "تم إقلاع الحصن بنجاح وتشغيل محرك التحديثات الفوري v3.0");
+        });
+    </script>
 </body>
 </html>
