@@ -16,218 +16,127 @@
             --glass-bg: rgba(15, 10, 31, 0.65);
             --glass-border: rgba(139, 92, 246, 0.18);
         }
-
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
         html, body {
-            margin: 0;
-            padding: 0;
-            width: 100vw;
-            height: 100vh;
-            height: 100dvh;
-            overflow: hidden;
+            margin: 0; padding: 0; width: 100vw;
+            min-height: 100vh; min-height: 100dvh;
             background: var(--bg-dark-2);
             font-family: 'Tajawal', sans-serif;
+            overflow-y: auto;
         }
-
         .bg-animate {
-            position: fixed;
-            inset: 0;
+            position: fixed; inset: 0;
             background: linear-gradient(135deg, var(--bg-dark-1) 0%, var(--bg-dark-2) 50%, var(--bg-dark-3) 100%);
-            z-index: -2;
-            overflow: hidden;
+            z-index: -2; overflow: hidden;
         }
-
         .bg-glow-orb {
-            position: absolute;
-            width: 380px;
-            height: 380px;
-            border-radius: 50%;
+            position: absolute; width: 380px; height: 380px; border-radius: 50%;
             background: radial-gradient(circle, rgba(124, 58, 237, 0.28) 0%, rgba(0,0,0,0) 70%);
-            top: 15%;
-            left: 50%;
-            transform: translateX(-50%);
+            top: 15%; left: 50%; transform: translateX(-50%);
             animation: floatingOrb 10s infinite ease-in-out;
             filter: blur(50px);
         }
-
         @keyframes floatingOrb {
             0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
             50% { transform: translateX(-50%) translateY(-40px) scale(1.15); }
         }
-
         .glass {
             background: var(--glass-bg);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
             border: 1px solid var(--glass-border);
-            position: relative;
-            overflow: hidden;
+            position: relative; overflow: hidden;
         }
-
         .glass::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
             background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.04), transparent);
-            transform: rotate(45deg);
-            animation: shineReflection 4s infinite ease-in-out;
+            transform: rotate(45deg); animation: shineReflection 4s infinite ease-in-out;
             pointer-events: none;
         }
-
         @keyframes shineReflection {
             0% { transform: translate(-40%, -40%) rotate(45deg); }
             100% { transform: translate(40%, 40%) rotate(45deg); }
         }
-
-        .neon-purple {
-            text-shadow: 0 0 15px var(--neon-glow-strong);
-            color: #c084fc;
-        }
-
-        .update-pulse {
-            animation: updatePulse 2.2s infinite ease-in-out;
-        }
-
+        .neon-purple { text-shadow: 0 0 15px var(--neon-glow-strong); color: #c084fc; }
+        .update-pulse { animation: updatePulse 2.2s infinite ease-in-out; }
         @keyframes updatePulse {
             0%, 100% { box-shadow: 0 0 22px rgba(139, 92, 246, 0.25); border-color: rgba(167,139,250,0.35); }
             50% { box-shadow: 0 0 42px rgba(139, 92, 246, 0.75); border-color: rgba(167,139,250,0.85); }
         }
-
         .badge-ping {
-            position: relative;
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #ef4444;
-            flex-shrink: 0;
+            position: relative; display: inline-block;
+            width: 12px; height: 12px; border-radius: 50%;
+            background: #ef4444; flex-shrink: 0;
             box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
         }
         .badge-ping::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            background: #ef4444;
+            content: ''; position: absolute; inset: 0;
+            border-radius: 50%; background: #ef4444;
             animation: pingWave 1.5s infinite;
         }
         @keyframes pingWave {
             0% { transform: scale(1); opacity: 0.85; }
             100% { transform: scale(2.8); opacity: 0; }
         }
-
         .btn-update {
             background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
             box-shadow: 0 10px 28px -4px rgba(124, 58, 237, 0.55);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            display: block;
-            text-decoration: none;
+            position: relative; overflow: hidden; display: block; text-decoration: none;
+            border: none; cursor: pointer; color: #fff;
         }
-
         .btn-update::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 60%; height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
             animation: btnShine 2.5s infinite;
         }
-
-        @keyframes btnShine {
-            0% { left: -100%; }
-            100% { left: 150%; }
-        }
-
-        .btn-update:active {
-            transform: scale(0.96);
-            box-shadow: 0 4px 14px -2px rgba(124, 58, 237, 0.7);
-        }
-
+        @keyframes btnShine { 0% { left: -100%; } 100% { left: 150%; } }
+        .btn-update:active { transform: scale(0.96); box-shadow: 0 4px 14px -2px rgba(124, 58, 237, 0.7); }
         .btn-copy {
             background: rgba(124, 58, 237, 0.12);
             border: 1px solid rgba(139, 92, 246, 0.35);
-            color: #c4b5fd;
-            transition: all 0.3s;
+            color: #c4b5fd; transition: all 0.3s; cursor: pointer;
         }
+        .btn-copy:active { background: rgba(124, 58, 237, 0.25); transform: scale(0.96); }
 
-        .btn-copy:active {
-            background: rgba(124, 58, 237, 0.25);
-            transform: scale(0.96);
+        /* كروت الخطوات */
+        .step-item {
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: 10px 12px; border-radius: 14px;
+            background: rgba(124, 58, 237, 0.08);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            margin-bottom: 8px; text-align: right;
         }
+        .step-num {
+            flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 12px; color: white;
+            box-shadow: 0 4px 12px rgba(124,58,237,0.4);
+        }
+        .step-text { flex: 1; font-size: 12px; color: #e9d5ff; line-height: 1.65; }
+        .step-text b { color: #fff; font-weight: 900; }
 
-        /* دائرة العد التنازلي */
-        .countdown-circle {
-            position: relative;
-            width: 90px;
-            height: 90px;
-            margin: 0 auto 1rem;
-        }
-        .countdown-circle svg {
-            transform: rotate(-90deg);
-            width: 100%;
-            height: 100%;
-        }
-        .countdown-circle .bg-ring {
-            fill: none;
-            stroke: rgba(139, 92, 246, 0.15);
-            stroke-width: 6;
-        }
-        .countdown-circle .progress-ring {
-            fill: none;
-            stroke: #a78bfa;
-            stroke-width: 6;
-            stroke-linecap: round;
-            filter: drop-shadow(0 0 6px rgba(167,139,250,0.8));
-            transition: stroke-dashoffset 1s linear;
-        }
-        .countdown-number {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.9rem;
-            font-weight: 900;
-            color: #fff;
-            text-shadow: 0 0 12px rgba(167,139,250,0.9);
+        /* رابط قابل للتحديد */
+        .selectable-link {
+            user-select: text !important;
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
         }
 
         .toast-notify {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
+            position: fixed; bottom: 30px; left: 50%;
             transform: translateX(-50%) scale(0.9);
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(139,92,246,0.5);
-            color: white;
-            padding: 10px 24px;
-            border-radius: 40px;
-            font-size: 14px;
-            font-weight: bold;
-            z-index: 9999;
-            opacity: 0;
-            transition: opacity 0.25s, transform 0.25s;
-            pointer-events: none;
-            white-space: nowrap;
+            background: rgba(0,0,0,0.9); backdrop-filter: blur(12px);
+            border: 1px solid rgba(139,92,246,0.5); color: white;
+            padding: 10px 22px; border-radius: 40px;
+            font-size: 13px; font-weight: bold; z-index: 9999;
+            opacity: 0; transition: opacity 0.25s, transform 0.25s;
+            pointer-events: none; max-width: 90vw; text-align: center;
         }
-        .toast-notify.show {
-            opacity: 1;
-            transform: translateX(-50%) scale(1);
-        }
+        .toast-notify.show { opacity: 1; transform: translateX(-50%) scale(1); }
     </style>
 </head>
 <body>
@@ -236,57 +145,68 @@
         <div class="bg-glow-orb"></div>
     </div>
 
-    <!-- ==================== الشاشة الوحيدة ==================== -->
-    <div class="w-full h-full flex items-center justify-center p-6">
-        <div class="w-full max-w-md glass update-pulse rounded-[32px] p-8 border-2 text-center">
+    <div class="w-full min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md glass update-pulse rounded-[32px] p-6 border-2 text-center my-4">
 
-            <!-- أيقونة الإنذار -->
-            <div class="relative inline-flex items-center justify-center w-20 h-20 mb-4 rounded-full bg-purple-900/25 border border-purple-500/40 shadow-[0_0_30px_rgba(139,92,246,0.4)]">
-                <span class="text-4xl">🛡️</span>
+            <!-- الأيقونة -->
+            <div class="relative inline-flex items-center justify-center w-16 h-16 mb-3 rounded-full bg-purple-900/25 border border-purple-500/40 shadow-[0_0_30px_rgba(139,92,246,0.4)]">
+                <span class="text-3xl">🛡️</span>
                 <span class="absolute -top-1 -right-1 badge-ping"></span>
             </div>
 
             <!-- العنوان -->
-            <h1 class="text-2xl font-black text-white mb-2 tracking-wide">
+            <h1 class="text-2xl font-black text-white mb-1 tracking-wide">
                 تحديث <span class="neon-purple">ضروري</span>
             </h1>
-            <p class="text-xs text-purple-300 font-bold mb-5">
-                نسختك الحالية لم تعد مدعومة — جارٍ التحويل تلقائياً
+            <p class="text-xs text-purple-300 font-bold mb-4">
+                النسخة التي معك لم تعد تعمل — لازم تحدّث التطبيق
             </p>
 
-            <!-- دائرة العد التنازلي -->
-            <div class="countdown-circle" id="countdownWrapper">
-                <svg viewBox="0 0 100 100">
-                    <circle class="bg-ring" cx="50" cy="50" r="44"></circle>
-                    <circle class="progress-ring" id="progressRing" cx="50" cy="50" r="44"
-                        stroke-dasharray="276.46" stroke-dashoffset="0"></circle>
-                </svg>
-                <div class="countdown-number" id="countdownNumber">5</div>
+            <!-- تنبيه -->
+            <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-3 mb-4 text-[11px] text-red-200 font-bold leading-relaxed">
+                ⚠️ التطبيق لا يسمح بفتح الروابط الخارجية تلقائياً. اتبع الخطوات بالأسفل لتحديث التطبيق يدوياً.
             </div>
 
-            <p class="text-[11px] text-gray-400 mb-5 font-medium">
-                سيتم تحويلك إلى صفحة التحديث تلقائياً خلال
-                <span id="secondsLabel" class="font-black text-purple-300">5</span> ثوانٍ
-            </p>
+            <!-- الخطوات -->
+            <div class="mb-4">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <div class="step-text">اضغط على زر <b>«نسخ الرابط»</b> بالأسفل لنسخ رابط التحديث.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <div class="step-text">افتح متصفح <b>كروم (Chrome)</b> أو <b>Google</b> أو أي متصفح عندك.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <div class="step-text"><b>الصق الرابط</b> في شريط العنوان بالأعلى، ثم اضغط <b>إنتر</b>.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">4</div>
+                    <div class="step-text">في الصفحة، <b>انزل لتحت</b> واضغط على زر <b>التحميل</b>.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">5</div>
+                    <div class="step-text">بعد اكتمال التحميل، <b>افتح الملف</b> واضغط <b>تثبيت</b>. لو ظهرت «مصادر غير معروفة» اسمح بها مؤقتاً.</div>
+                </div>
+            </div>
 
-            <!-- عرض الرابط -->
-            <div dir="ltr" class="text-left text-[11px] font-mono bg-black/40 p-2.5 rounded-xl mb-4 border border-purple-500/25 text-purple-200 break-all">
+            <!-- صندوق الرابط -->
+            <div dir="ltr" class="selectable-link text-left text-[11px] font-mono bg-black/50 p-2.5 rounded-xl mb-3 border border-purple-500/25 text-purple-200 break-all">
                 https://thesalafikiller.web.app/
             </div>
 
-            <!-- زر التحديث — نفس النافذة -->
-            <a id="mainUpdateBtn"
-               href="https://thesalafikiller.web.app/"
-               class="btn-update w-full py-4 rounded-2xl font-black text-sm text-white mb-3">
-                🚀 تحديث الآن — التحويل المباشر
-            </a>
-
-            <!-- زر نسخ -->
-            <button onclick="copyLink()" class="btn-copy w-full py-2.5 rounded-2xl text-xs font-bold">
-                📋 نسخ الرابط بدلاً من ذلك
+            <!-- زر النسخ (أساسي) -->
+            <button onclick="copyLink()" class="btn-update w-full py-4 rounded-2xl font-black text-sm text-white mb-2.5">
+                📋 نسخ الرابط الآن
             </button>
 
-            <div class="mt-5 pt-4 border-t border-purple-500/15">
+            <!-- زر المحاولة المباشرة (ثانوي) -->
+            <button onclick="tryOpen()" class="btn-copy w-full py-2.5 rounded-2xl text-xs font-bold mb-1">
+                🔗 محاولة الفتح المباشر
+            </button>
+
+            <div class="mt-4 pt-3 border-t border-purple-500/15">
                 <p class="text-[10px] text-gray-500 italic">
                     "إِنَّ اللَّهَ كَانَ عَلَيْكُمْ رَقِيبًا"
                 </p>
@@ -296,62 +216,13 @@
     </div>
 
     <script>
-        // ======== الرابط الهدف ========
         const UPDATE_URL = "https://thesalafikiller.web.app/";
 
-        // ======== إعدادات العد التنازلي ========
-        const TOTAL_SECONDS = 5;
-        let remaining = TOTAL_SECONDS;
-
-        const circleLength = 276.46; // محيط الدائرة (2πr) حيث r=44
-        const progressRing = document.getElementById('progressRing');
-        const countdownNumber = document.getElementById('countdownNumber');
-        const secondsLabel = document.getElementById('secondsLabel');
-        const countdownWrapper = document.getElementById('countdownWrapper');
-
-        // تعيين الحد الأقصى للدائرة
-        progressRing.style.strokeDasharray = circleLength;
-        progressRing.style.strokeDashoffset = 0;
-
-        // ======== التحويل بنفس النافذة/الويب فيو ========
-        function goToUpdatePage() {
-            // window.location.href يعمل داخل نفس الويب فيو بدون فتح متصفح خارجي
-            window.location.href = UPDATE_URL;
-        }
-
-        // ======== العد التنازلي ========
-        const countdownInterval = setInterval(() => {
-            remaining--;
-
-            // تحديث الرقم
-            countdownNumber.textContent = remaining;
-            secondsLabel.textContent = remaining;
-
-            // تحديث الدائرة (نسبة مئوية)
-            const progress = (TOTAL_SECONDS - remaining) / TOTAL_SECONDS;
-            progressRing.style.strokeDashoffset = circleLength * progress;
-
-            // تشغيل التحويل لما ينتهي
-            if (remaining <= 0) {
-                clearInterval(countdownInterval);
-                countdownNumber.textContent = "0";
-                secondsLabel.textContent = "0";
-                goToUpdatePage();
-            }
-        }, 1000);
-
-        // ======== زر التحديث يدوياً — يفتح في نفس النافذة ========
-        document.getElementById('mainUpdateBtn').addEventListener('click', function(e) {
-            e.preventDefault();
-            clearInterval(countdownInterval);
-            goToUpdatePage();
-        });
-
-        // ======== نسخ الرابط ========
+        /* ====== نسخ الرابط ====== */
         function copyLink() {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
+            if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(UPDATE_URL).then(() => {
-                    showToast("تم نسخ الرابط بنجاح ✅");
+                    showToast("✅ تم النسخ — افتح كروم والصق الرابط");
                 }).catch(() => fallbackCopy());
             } else {
                 fallbackCopy();
@@ -359,33 +230,63 @@
         }
 
         function fallbackCopy() {
-            const input = document.createElement('input');
-            input.value = UPDATE_URL;
-            document.body.appendChild(input);
-            input.select();
-            try {
-                document.execCommand('copy');
-                showToast("تم نسخ الرابط بنجاح ✅");
-            } catch (e) {
-                showToast("فشل النسخ، حاول يدوياً");
-            }
-            document.body.removeChild(input);
+            const textarea = document.createElement('textarea');
+            textarea.value = UPDATE_URL;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            textarea.style.top = '0';
+            textarea.style.left = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(textarea);
+            if (ok) showToast("✅ تم النسخ — افتح كروم والصق الرابط");
+            else showToast("❌ فشل النسخ — انسخ الرابط يدوياً");
         }
 
-        // ======== Toast ========
+        /* ====== محاولة فتح مباشر (قد تنجح حسب إعدادات الويب فيو) ====== */
+        function tryOpen() {
+            showToast("⏳ جارٍ محاولة فتح كروم...");
+
+            // المحاولة 1: Intent مباشر لكروم
+            setTimeout(() => {
+                try {
+                    window.location.href = "intent://thesalafikiller.web.app/#Intent;scheme=https;package=com.android.chrome;end";
+                } catch (e) {}
+            }, 50);
+
+            // المحاولة 2: فتح عادي لو الأولى ما اشتغلتش
+            setTimeout(() => {
+                try { window.location.href = UPDATE_URL; } catch (e) {}
+            }, 800);
+
+            // تذكير لو لسه على الصفحة
+            setTimeout(() => {
+                showToast("👇 لو لم يفتح، اضغط «نسخ الرابط» وافتحه في كروم");
+            }, 2200);
+        }
+
+        /* ====== Toast ====== */
         function showToast(msg) {
-            let existing = document.querySelector('.toast-notify');
-            if (existing) existing.remove();
+            const old = document.querySelector('.toast-notify');
+            if (old) old.remove();
             const toast = document.createElement('div');
             toast.className = 'toast-notify';
             toast.innerText = msg;
             document.body.appendChild(toast);
-            setTimeout(() => toast.classList.add('show'), 10);
+            requestAnimationFrame(() => toast.classList.add('show'));
             setTimeout(() => {
                 toast.classList.remove('show');
                 setTimeout(() => toast.remove(), 300);
-            }, 2000);
+            }, 2600);
         }
+
+        /* ====== تذكير تلقائي بعد ثانية ونصف ====== */
+        setTimeout(() => {
+            showToast("👇 اضغط «نسخ الرابط» ثم افتحه في كروم");
+        }, 1500);
     </script>
 
 </body>
