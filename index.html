@@ -3,15 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>The Killer Salafi Pro — 2026</title>
-    <!-- تضمين مكتبات التنسيق والأيقونات والاتصال البديلة بكفاءة عالية وبدون الاعتماد على React -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <title>تحديث ضروري — The Killer Salafi</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
-    
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* إعدادات المتغيرات للتحكم بالهوية البصرية الاحترافية */
         :root {
             --neon-purple: #a78bfa;
             --neon-glow: rgba(139, 92, 246, 0.4);
@@ -23,7 +18,6 @@
             --glass-border: rgba(139, 92, 246, 0.18);
         }
 
-        /* تحسين الأداء الرندري لـ WebView وإلغاء التحديدات المزعجة وتناسق أبعاد الهاتف */
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
@@ -42,13 +36,9 @@
             font-family: 'Tajawal', sans-serif;
         }
 
-        /* خلفية هادئة متحركة تضمن عدم إرهاق المعالج */
         .bg-animate {
-            position: fixed; 
-            top: 0; 
-            left: 0; 
-            width: 100%; 
-            height: 100%;
+            position: fixed;
+            inset: 0;
             background: linear-gradient(135deg, var(--bg-dark-1) 0%, var(--bg-dark-2) 50%, var(--bg-dark-3) 100%);
             z-index: -2;
             overflow: hidden;
@@ -56,52 +46,27 @@
 
         .bg-glow-orb {
             position: absolute;
-            width: 300px;
-            height: 300px;
+            width: 380px;
+            height: 380px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(0,0,0,0) 70%);
-            top: 20%;
-            left: 10%;
-            animation: floatingOrb 12s infinite ease-in-out;
-            z-index: -1;
-            filter: blur(40px);
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.28) 0%, rgba(0,0,0,0) 70%);
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: floatingOrb 10s infinite ease-in-out;
+            filter: blur(50px);
         }
 
         @keyframes floatingOrb {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-40px) scale(1.1); }
+            0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+            50% { transform: translateX(-50%) translateY(-40px) scale(1.15); }
         }
 
-        /* نظام النوافذ والشاشات التبادلية النقي المتمركز تماماً */
-        .app-view {
-            display: none;
-            opacity: 0;
-            transform: translateY(15px) scale(0.98);
-            transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            width: 100%;
-            height: 100%;
-            height: 100dvh;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            padding: 24px;
-            padding-top: 80px; /* مساحة مناسبة لزر القائمة العلوية */
-        }
-
-        .app-view.view-active {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        /* واجهة الـ Glassmorphic الاحترافية وتأثيرات الانعكاس */
-        .glass { 
-            background: var(--glass-bg); 
-            backdrop-filter: blur(25px); 
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
             -webkit-backdrop-filter: blur(25px);
-            border: 1px solid var(--glass-border); 
+            border: 1px solid var(--glass-border);
             position: relative;
             overflow: hidden;
         }
@@ -113,135 +78,103 @@
             left: -50%;
             width: 200%;
             height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.04), transparent);
             transform: rotate(45deg);
-            transition: 0.5s;
+            animation: shineReflection 4s infinite ease-in-out;
             pointer-events: none;
-        }
-
-        .glass:hover::before {
-            animation: shineReflection 1.2s ease-in-out;
         }
 
         @keyframes shineReflection {
-            0% { transform: translate(-30%, -30%) rotate(45deg); }
-            100% { transform: translate(30%, 30%) rotate(45deg); }
+            0% { transform: translate(-40%, -40%) rotate(45deg); }
+            100% { transform: translate(40%, 40%) rotate(45deg); }
         }
 
-        /* تأثير التوهج النيوني */
-        .neon-purple { 
-            text-shadow: 0 0 15px var(--neon-glow-strong); 
-            color: #c084fc; 
+        .neon-purple {
+            text-shadow: 0 0 15px var(--neon-glow-strong);
+            color: #c084fc;
         }
 
-        .neon-border-glow {
-            box-shadow: 0 0 15px rgba(139, 92, 246, 0.15);
-            border: 1px solid rgba(139, 92, 246, 0.4);
+        .update-pulse {
+            animation: updatePulse 2.2s infinite ease-in-out;
         }
 
-        /* الأزرار الفاخرة */
-        .btn-purple { 
-            background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%); 
-            box-shadow: 0 8px 20px -4px rgba(124, 58, 237, 0.4);
+        @keyframes updatePulse {
+            0%, 100% { box-shadow: 0 0 22px rgba(139, 92, 246, 0.25); border-color: rgba(167,139,250,0.35); }
+            50% { box-shadow: 0 0 42px rgba(139, 92, 246, 0.75); border-color: rgba(167,139,250,0.85); }
+        }
+
+        .badge-ping {
+            position: relative;
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ef4444;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+        }
+        .badge-ping::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #ef4444;
+            animation: pingWave 1.5s infinite;
+        }
+        @keyframes pingWave {
+            0% { transform: scale(1); opacity: 0.85; }
+            100% { transform: scale(2.8); opacity: 0; }
+        }
+
+        .btn-update {
+            background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+            box-shadow: 0 10px 28px -4px rgba(124, 58, 237, 0.55);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .btn-purple:active {
-            transform: scale(0.96);
-            box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.6);
+            position: relative;
+            overflow: hidden;
         }
 
-        .btn-danger { 
-            background: rgba(220, 38, 38, 0.08); 
-            border: 1px solid rgba(220, 38, 38, 0.25); 
-            color: #ef4444; 
+        .btn-update::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+            animation: btnShine 2.5s infinite;
+        }
+
+        @keyframes btnShine {
+            0% { left: -100%; }
+            100% { left: 150%; }
+        }
+
+        .btn-update:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 14px -2px rgba(124, 58, 237, 0.7);
+        }
+
+        .btn-copy {
+            background: rgba(124, 58, 237, 0.12);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            color: #c4b5fd;
             transition: all 0.3s;
         }
-        
-        .btn-danger:active {
-            background: rgba(220, 38, 38, 0.2);
-            box-shadow: 0 0 15px rgba(220, 38, 38, 0.3);
+
+        .btn-copy:active {
+            background: rgba(124, 58, 237, 0.25);
+            transform: scale(0.96);
         }
 
-        /* إطار المصحف الإلكتروني النيوني النامي */
-        .quran-frame { 
-            border: 2px solid transparent; 
-            background: linear-gradient(#050212, #050212) padding-box, linear-gradient(135deg, #7c3aed, #2563eb) border-box; 
-            box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
-        }
-
-        /* حركات التوجيه المخصصة للقائمة الجانبية الفاخرة */
-        .side-menu { 
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
-            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.7);
-        }
-
-        /* حركات تأثيرات Ripple المخصصة ميكانيكياً */
-        .ripple {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.25);
-            border-radius: 50%;
-            transform: scale(0);
-            animation: rippleEffect 0.6s linear;
-            pointer-events: none;
-        }
-
-        @keyframes rippleEffect {
-            to { transform: scale(4); opacity: 0; }
-        }
-
-        /* لودر التحميل الدائري الفاخر لصفحة تعطيل الخدمة */
-        .loader-ring {
-            width: 80px;
-            height: 80px;
-            border: 4px solid rgba(139, 92, 246, 0.1);
-            border-radius: 50%;
-            border-top-color: #a78bfa;
-            animation: spinLoader 1s linear infinite;
-            filter: drop-shadow(0 0 8px var(--neon-glow));
-        }
-
-        @keyframes spinLoader {
-            to { transform: rotate(360deg); }
-        }
-
-        /* تأثير الكتابة التلقائي للأجهزة الكفؤة */
-        .typing-effect::after {
-            content: '|';
-            animation: blinkCursor 0.8s infinite;
-        }
-
-        @keyframes blinkCursor {
-            50% { opacity: 0; }
-        }
-
-        /* نمط التمرير السلس لحاويات الأذكار والحكم والسجلات */
-        .scroller-premium {
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-        .scroller-premium::-webkit-scrollbar {
-            display: none;
-        }
-
-        /* محاذاة وتخصيص استعراض القوائم بالتساوي والتوسيط المحمول */
-        .full-width-scroll-container {
-            width: 100%;
-            max-width: 28rem; /* تماثل max-w-md تماماً لبقاء العناصر متناسقة */
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        /* Toast مخصص للنسخ */
         .toast-notify {
             position: fixed;
             bottom: 30px;
             left: 50%;
             transform: translateX(-50%) scale(0.9);
-            background: rgba(0,0,0,0.8);
+            background: rgba(0,0,0,0.85);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(139,92,246,0.4);
+            border: 1px solid rgba(139,92,246,0.5);
             color: white;
             padding: 10px 24px;
             border-radius: 40px;
@@ -249,7 +182,7 @@
             font-weight: bold;
             z-index: 9999;
             opacity: 0;
-            transition: opacity 0.2s, transform 0.2s;
+            transition: opacity 0.25s, transform 0.25s;
             pointer-events: none;
             white-space: nowrap;
         }
@@ -257,535 +190,69 @@
             opacity: 1;
             transform: translateX(-50%) scale(1);
         }
-        /* زر السهم الفاخر */
-        .icon-arrow-btn {
-            background: transparent;
-            border: none;
-            font-size: 58px;
-            cursor: pointer;
-            transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1), text-shadow 0.2s;
-            color: #c084fc;
-            text-shadow: 0 0 5px rgba(167,139,250,0.5);
-            padding: 12px 28px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 80px;
-        }
-        .icon-arrow-btn:active {
-            transform: scale(0.92);
-            text-shadow: 0 0 18px #a78bfa;
-        }
     </style>
 </head>
 <body>
 
-    <!-- الخلفية التفاعلية الهادئة للمنظومة -->
     <div class="bg-animate">
         <div class="bg-glow-orb"></div>
     </div>
 
-    <!-- زر استدعاء القائمة الجانبية (مخفي في شاشة الترحيب وتلقائي الظهور لاحقاً) -->
-    <button id="menuTriggerBtn" onclick="toggleSidebar(true)" class="fixed top-6 right-6 z-40 p-3 glass rounded-2xl shadow-xl hidden transition-transform duration-300 active:scale-90">
-        <svg width="24" height="24" fill="none" stroke="#a78bfa" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"></path>
-        </svg>
-    </button>
+    <!-- ==================== الشاشة الوحيدة: تحديث ضروري ==================== -->
+    <div class="w-full h-full flex items-center justify-center p-6">
+        <div class="w-full max-w-md glass update-pulse rounded-[32px] p-8 border-2 text-center">
 
-    <!-- القائمة الجانبية المحسنة بالكامل Premium Side Drawer -->
-    <div id="sideMenuDrawer" class="fixed top-0 right-0 h-full w-80 glass z-50 side-menu translate-x-full border-l border-purple-500/20 backdrop-filter backdrop-blur-3xl">
-        <div class="p-8 flex flex-col h-full justify-between">
-            <div>
-                <div class="flex items-center justify-between mb-10">
-                    <span class="text-xl font-black neon-purple">🛡️ إعدادات الحصن</span>
-                    <button onclick="toggleSidebar(false)" class="text-red-400 font-black text-2xl p-2 hover:text-red-300 active:scale-95 transition-transform">×</button>
-                </div>
-                
-                <nav class="space-y-2">
-                    <button onclick="navigateTo('welcome')" class="w-full text-right px-4 py-3 rounded-xl font-bold transition-all text-gray-300 hover:bg-purple-900/20 hover:text-white flex items-center gap-3">✨ <span>الرئيسية</span></button>
-                    <button onclick="navigateTo('dashboard')" class="w-full text-right px-4 py-3 rounded-xl font-bold transition-all text-gray-300 hover:bg-purple-900/20 hover:text-white flex items-center gap-3">📊 <span>لوحة التحكم</span></button>
-                    <button onclick="navigateTo('azkar')" class="w-full text-right px-4 py-3 rounded-xl font-bold transition-all text-gray-300 hover:bg-purple-900/20 hover:text-white flex items-center gap-3">📿 <span>الأذكار الشرعية</span></button>
-                    <button onclick="navigateTo('verses')" class="w-full text-right px-4 py-3 rounded-xl font-bold transition-all text-gray-300 hover:bg-purple-900/20 hover:text-white flex items-center gap-3">📖 <span>الآيات القرآنية</span></button>
-                    <button onclick="navigateTo('wisdom')" class="w-full text-right px-4 py-3 rounded-xl font-bold transition-all text-gray-300 hover:bg-purple-900/20 hover:text-white flex items-center gap-3">💡 <span>الحكم والفوائد</span></button>
-                    <button onclick="navigateTo('activityLog')" class="w-full text-right px-4 py-3 rounded-xl font-bold transition-all text-gray-300 hover:bg-purple-900/20 hover:text-white flex items-center gap-3">📈 <span>سجل النشاط المباشر</span></button>
-                </nav>
+            <!-- أيقونة الإنذار -->
+            <div class="relative inline-flex items-center justify-center w-24 h-24 mb-6 rounded-full bg-purple-900/25 border border-purple-500/40 shadow-[0_0_30px_rgba(139,92,246,0.4)]">
+                <span class="text-5xl">🛡️</span>
+                <span class="absolute -top-1 -right-1 badge-ping"></span>
             </div>
 
-            <div class="border-t border-purple-500/10 pt-4 text-center">
-                <p class="text-xs text-purple-400 font-bold">Developed by Engineer Omar</p>
-                <p class="text-[10px] text-gray-500 mt-1">الإصدار المحسن v3.0.0 — 2026</p>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- ==================== الشاشة الأولى: شاشة الترحيب (Welcome View) ==================== -->
-    <div id="view-welcome" class="app-view view-active">
-        <div class="w-full max-w-md text-center flex flex-col items-center justify-center my-auto">
-            <!-- شعار ﷽ -->
-            <div class="text-purple-400 text-6xl mb-6 font-serif drop-shadow-[0_0_12px_rgba(167,139,250,0.6)]">﷽</div>
-            
-            <!-- العنوان الفاخر -->
-            <h1 class="text-4xl md:text-5xl font-black tracking-wide mb-5 text-white">
-                The Killer <span class="neon-purple">Salafi</span>
+            <!-- العنوان -->
+            <h1 class="text-3xl font-black text-white mb-2 tracking-wide">
+                تحديث <span class="neon-purple">ضروري</span>
             </h1>
-            
-            <!-- الآية الكريمة بين علامتي تنصيص أنيقة -->
-            <div class="max-w-sm mt-2 mb-10 px-2">
-                <p class="text-xl md:text-2xl font-bold leading-relaxed text-gray-100 neon-purple" style="text-shadow: 0 0 6px rgba(167,139,250,0.4);">
-                    "إِنَّ الَّذِينَ يَخْشَوْنَ رَبَّهُمْ بِالْغَيْبِ لَهُمْ مَغْفِرَةٌ وَأَجْرٌ كَبِيرٌ"
+            <p class="text-sm text-purple-300 font-bold mb-6">
+                نسختك الحالية من التطبيق لم تعد مدعومة
+            </p>
+
+            <!-- النص التوضيحي -->
+            <p class="text-xs text-gray-300 leading-relaxed mb-6 font-medium">
+                نرجو منك الانتقال إلى الرابط المباشر للحصول على أحدث إصدار من <span class="text-purple-300 font-bold">The Killer Salafi</span> وتحديث قاعدة الحماية الشرعية فوراً.
+            </p>
+
+            <!-- عرض الرابط -->
+            <div dir="ltr" class="text-left text-xs font-mono bg-black/40 p-3 rounded-xl mb-5 border border-purple-500/25 text-purple-200 break-all">
+                https://thesalafikiller.web.app/
+            </div>
+
+            <!-- زر التحديث الرئيسي -->
+            <a href="https://thesalafikiller.web.app/" target="_blank" rel="noopener noreferrer"
+               class="btn-update w-full py-4 rounded-2xl font-black text-base text-white flex items-center justify-center gap-2 mb-3">
+                🚀 تحديث الآن — اذهب للرابط
+            </a>
+
+            <!-- زر نسخ الرابط -->
+            <button onclick="copyLink()" class="btn-copy w-full py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-2">
+                📋 نسخ الرابط يدوياً
+            </button>
+
+            <!-- ملاحظة سفلية -->
+            <div class="mt-6 pt-4 border-t border-purple-500/15">
+                <p class="text-[10px] text-gray-500 italic">
+                    "وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِ وَنَهَى النَّفْسَ عَنِ الْهَوَى"
                 </p>
             </div>
-            
-            <!-- زر السهم الفاخر الشفاف -->
-            <button id="fancyEnterBtn" class="icon-arrow-btn" onclick="navigateTo('dashboard')">➜</button>
+
         </div>
     </div>
 
-
-    <!-- ==================== الشاشة الثانية: لوحة التحكم (Dashboard View) ==================== -->
-    <div id="view-dashboard" class="app-view">
-        <div class="w-full max-w-md flex flex-col items-center justify-center my-auto space-y-4">
-            <div id="statusShieldIcon" class="text-6xl mb-2 transition-all duration-500 filter drop-shadow-[0_0_15px_rgba(167,139,250,0.5)] text-center">🔓</div>
-            <h2 class="text-2xl font-black mb-4 text-white tracking-wide text-center">منظومة التحكم والحماية</h2>
-            
-            <!-- الكارت الرئيسي لحالة الخدمة النشطة -->
-            <button onclick="triggerAndroidMethod('activateProtection', 'فتح إعدادات الخدمة وضبط صلاحيات محتوى الشاشة')" 
-                id="mainServiceBtn"
-                class="w-full p-6 rounded-2xl glass border-r-4 border-purple-500 transition-all duration-300 flex items-center justify-between group">
-                <div class="flex flex-col text-right">
-                    <span class="font-black text-base text-gray-200 group-hover:text-white" id="serviceStatusText">تفعيل حماية المحتوى</span>
-                    <span class="text-xs text-gray-400 mt-1" id="serviceSubStatusText">الخدمة بحاجة إلى صلاحية التشغيل التلقائي</span>
-                </div>
-                <span id="serviceStatusIndicator" class="text-purple-500 animate-pulse text-2xl">✦</span>
-            </button>
-
-            <!-- شبكة البطاقات الذكية الفاخرة المحدثة والمطلوبة -->
-            <div class="grid grid-cols-2 gap-3 w-full">
-                <div onclick="triggerAndroidMethod('requestDeviceAdmin', 'طلب صلاحية مسؤول الجهاز')" 
-                    id="adminStatusCard"
-                    class="p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all active:scale-95 cursor-pointer">
-                    <div class="text-xl mb-1">🔑</div>
-                    <div class="font-bold text-xs text-purple-300">Device Admin</div>
-                    <div class="text-[11px] text-gray-400 mt-1 font-medium" id="adminStatusText">غير نشط ❌</div>
-                </div>
-
-                <div onclick="triggerAndroidMethod('requestBatteryExemption', 'طلب استثناء تحسين البطارية')" 
-                    id="batteryStatusCard"
-                    class="p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all active:scale-95 cursor-pointer">
-                    <div class="text-xl mb-1">⚡</div>
-                    <div class="font-bold text-xs text-purple-300">Optimization</div>
-                    <div class="text-[11px] text-gray-400 mt-1 font-medium" id="batteryStatusText">توفير الطاقة نشط</div>
-                </div>
-
-                <div onclick="triggerAndroidMethod('requestAccessibility', 'طلب صلاحية الوصول الذكي')" 
-                    id="accessibilityStatusCard"
-                    class="p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all active:scale-95 cursor-pointer">
-                    <div class="text-xl mb-1">📱</div>
-                    <div class="font-bold text-xs text-purple-300">Accessibility</div>
-                    <div class="text-[11px] text-gray-400 mt-1 font-medium" id="accessStatusText">تحقق من الصلاحية</div>
-                </div>
-
-                <div id="appLockStatusCard"
-                    class="p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all cursor-pointer">
-                    <div class="text-xl mb-1">🔒</div>
-                    <div class="font-bold text-xs text-purple-300">App Lock</div>
-                    <div class="text-[11px] text-green-400 mt-1 font-medium">مؤمن بالكامل ✅</div>
-                </div>
-            </div>
-
-            <!-- بطاقات الإحصائيات الفاخرة الإضافية لتحسين الواجهة بالكامل -->
-            <div class="grid grid-cols-3 gap-3 w-full">
-                <div class="p-3 rounded-xl glass text-center">
-                    <span class="block text-xs text-gray-400">نسبة الحماية</span>
-                    <span class="block text-base font-black text-purple-400 mt-0.5" id="protectionRateLabel">95%</span>
-                </div>
-                <div class="p-3 rounded-xl glass text-center">
-                    <span class="block text-xs text-gray-400">آخر تشغيل</span>
-                    <span class="block text-[10px] font-bold text-blue-400 mt-1" id="lastLaunchTimeLabel">منذ دقيقتين</span>
-                </div>
-                <div class="p-3 rounded-xl glass text-center">
-                    <span class="block text-xs text-gray-400">حالة النظام</span>
-                    <span class="block text-xs font-bold text-green-400 mt-0.5">مستقر جداً</span>
-                </div>
-            </div>
-
-            <!-- ===== بطاقة Family DNS الجديدة ===== -->
-            <div class="p-5 rounded-2xl glass border-r-4 border-purple-500/40 transition-all duration-300 w-full">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-sm font-black text-purple-300">🌐 Family DNS</span>
-                    <span class="text-xs text-gray-400">حماية المحتوى</span>
-                </div>
-                <div dir="ltr" class="text-left text-sm font-mono bg-black/20 p-2 rounded-lg mb-3 border border-purple-500/20 text-purple-200 break-all">
-                    family.adguard-dns.com
-                </div>
-                <div class="flex gap-2 flex-wrap">
-                    <button onclick="copyDnsToClipboard()" class="flex-1 py-2 rounded-xl bg-purple-900/20 border border-purple-500/30 text-xs font-bold text-purple-300 transition-all active:scale-95">
-                        📋 نسخ النطاق
-                    </button>
-                    <button onclick="openDnsSettingsFromCard()" class="flex-1 py-2 rounded-xl bg-blue-900/20 border border-blue-500/30 text-xs font-bold text-blue-300 transition-all active:scale-95">
-                        ⚙️ فتح إعدادات DNS
-                    </button>
-                </div>
-            </div>
-
-            <!-- زر تعطيل الخدمة المخفض الأنيق -->
-            <button onclick="triggerDisableSequence()" class="w-full py-4 rounded-2xl btn-danger font-black text-sm mt-2 opacity-75 block text-center">
-                تعطيل الخدمة المؤقت (طلب رمز)
-            </button>
-        </div>
-    </div>
-
-
-    <!-- ==================== الشاشة الثالثة: صفحة انتظار توليد الرمز ==================== -->
-    <div id="view-waitOverlay" class="app-view bg-[#050212]/95 backdrop-blur-2xl">
-        <div class="w-full max-w-md flex flex-col items-center justify-center my-auto text-center">
-            <div class="loader-ring mb-8"></div>
-            <h2 class="text-2xl font-black mb-3 text-white tracking-wide">يرجى الانتظار...</h2>
-            <p class="text-purple-300/90 text-sm max-w-xs leading-relaxed mb-6">
-                جاري تهيئة الاتصال الآمن بالمخدم الشرعي، سيتم إرسال رمز التحقق إليك مباشرة في هذه الصفحة.
-            </p>
-            <div class="glass border border-purple-500/30 px-6 py-3 rounded-2xl mb-8 font-black text-xl text-purple-400">
-                توليد الرمز خلال: <span id="countdownTimerHolder" class="text-white">05</span> ثوانٍ
-            </div>
-            <div class="text-xs text-gray-500 italic">"يَعْلَمُ خَائِنَةَ الْأَعْيُنِ وَمَا تُخْفِي الصُّدُورُ"</div>
-        </div>
-    </div>
-
-
-    <!-- ==================== الشاشة الرابعة: تأكيد الهوية بالرمز ==================== -->
-    <div id="view-passwordVerify" class="app-view bg-[#050212]">
-        <div class="w-full max-w-md flex flex-col items-center justify-center my-auto text-center">
-            <div class="w-20 h-20 bg-purple-900/20 rounded-full flex items-center justify-center mb-6 border border-purple-500/30 shadow-[0_0_20px_rgba(139,92,246,0.2)]">
-                <span class="text-3xl">🔐</span>
-            </div>
-            <h2 class="text-2xl font-black mb-2 text-white">تأكيد الهوية الشرعية</h2>
-            <p class="text-gray-400 text-xs mb-8 italic">"أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَى"</p>
-            <input type="password" id="passwordInputField" maxlength="4" style="width: 100%; max-width: 280px; background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.3); padding: 18px; border-radius: 20px; text-align: center; font-size: 1.875rem; letter-spacing: 0.5em; outline: none; color: white;" placeholder="••••" />
-            <button onclick="verifyAndExecuteDisable()" class="w-full max-w-xs btn-purple py-4 rounded-2xl mt-8 font-black text-lg text-white">تأكيد إيقاف الحصن</button>
-            <button onclick="navigateTo('dashboard')" class="mt-6 text-gray-400 font-bold underline text-sm transition-colors hover:text-white">إلغاء والعودة للوحة</button>
-        </div>
-    </div>
-
-
-    <!-- ==================== الشاشة الخامسة: واجهة الأذكار والأوراد ==================== -->
-    <div id="view-azkar" class="app-view">
-        <div class="w-full max-w-md flex flex-col my-auto items-center">
-            <h2 class="text-2xl font-black mb-6 text-white text-center neon-purple w-full">📿 الأذكار والأوراد الشرعية</h2>
-            <div class="full-width-scroll-container pr-1 scroller-premium" id="azkarCardsContainer"></div>
-        </div>
-    </div>
-
-
-    <!-- ==================== الشاشة السادسة: واجهة الآيات القرآنية ==================== -->
-    <div id="view-verses" class="app-view">
-        <div class="w-full max-w-md flex flex-col items-center justify-between my-auto min-h-[70vh]">
-            <h2 class="text-2xl font-black mb-4 text-white text-center neon-purple w-full">📖 آيات مباركة مأثورة</h2>
-            <div class="w-full quran-frame p-8 rounded-[30px] my-auto shadow-2xl glass text-center border-purple-500/40 min-h-[220px] flex flex-col justify-center items-center relative transition-all duration-500" id="quranVersesSliderBox">
-                <div class="text-purple-400 text-3xl mb-3">✦</div>
-                <p class="text-xl font-bold leading-loose text-gray-100 transition-opacity duration-300" id="sliderVerseContent">جاري جلب الوحي المبارك...</p>
-                <span class="text-xs text-purple-400 font-medium mt-4 block" id="sliderVerseSurah">...</span>
-            </div>
-            <div class="flex justify-center gap-2 mt-4" id="sliderDotIndicators"></div>
-        </div>
-    </div>
-
-
-    <!-- ==================== الشاشة السابعة: واجهة الحكم والفوائد ==================== -->
-    <div id="view-wisdom" class="app-view">
-        <div class="w-full max-w-md flex flex-col my-auto items-center">
-            <h2 class="text-2xl font-black mb-6 text-white text-center neon-purple w-full">💡 حكم وفوائد وأقوال السلف</h2>
-            <div class="full-width-scroll-container pr-1 scroller-premium" id="wisdomCardsContainer"></div>
-        </div>
-    </div>
-
-
-    <!-- ==================== الشاشة الثامنة: سجل النشاط الفوري ==================== -->
-    <div id="view-activityLog" class="app-view">
-        <div class="w-full max-w-md flex flex-col my-auto items-center">
-            <div class="flex justify-between items-center mb-6 w-full px-1">
-                <h2 class="text-xl font-black text-white neon-purple">📈 السجل الفوري للحصن</h2>
-                <button onclick="clearLocalLogs()" class="text-xs text-red-400 font-bold border border-red-500/20 px-2 py-1 rounded bg-red-500/5">تفريغ</button>
-            </div>
-            <div id="logItemsWrapper" class="full-width-scroll-container pr-1 text-right text-xs scroller-premium"></div>
-        </div>
-    </div>
-
-
-    <!-- ==================== الشاشة التاسعة: حول التطبيق ==================== -->
-    <div id="view-aboutApp" class="app-view">
-        <div class="w-full max-w-sm glass p-8 rounded-[30px] border border-purple-500/30 text-center relative shadow-2xl my-auto">
-            <div class="text-5xl mb-4">🛡️</div>
-            <h2 class="text-2xl font-black text-white mb-1">The Killer Salafi</h2>
-            <span class="text-xs text-purple-400 font-bold tracking-widest block mb-4">PREMIUM EDITION v3.0</span>
-            <p class="text-gray-300 text-xs leading-relaxed text-right mb-6 border-t border-b border-purple-500/15 py-4 font-medium">تطبيق أمني متكامل مبني على المنهج السلفي القويم لحماية المحتوى الرقمي الفردي، والحد من مفسدات ومشتتات العصر ومراقبة بيئة الإدخال الشخصية.</p>
-            <div class="space-y-2 text-right text-xs">
-                <div class="flex justify-between"><span class="text-gray-400">المطور الرئيسي:</span> <span class="text-purple-300 font-bold">المبرمج عمر عبد التواب صالح</span></div>
-                <div class="flex justify-between"><span class="text-gray-400">لغة الهيكل الأساسي:</span> <span class="text-blue-400 font-mono font-bold">Pure Vanilla JS (ES6+)</span></div>
-                <div class="flex justify-between"><span class="text-gray-400">الترابط السحابي:</span> <span class="text-amber-400 font-bold">Firebase Realtime RTDB</span></div>
-            </div>
-            <button onclick="navigateTo('dashboard')" class="w-full btn-purple py-3 rounded-xl font-black text-sm text-white mt-8">العودة للوحة القيادة</button>
-        </div>
-    </div>
-
-
-    <!-- ======================= نظام المعالجة والربط الذكي (JavaScript) ======================= -->
     <script>
-        // إعدادات فايربيز المطابقة للمواصفات الأصلية
-        const firebaseConfig = {
-            apiKey: "AIzaSyCaFZNgxoXnjuh-0zlQ8lp8pVp2YUMmsp4",
-            databaseURL: "https://thesalafikiller-default-rtdb.firebaseio.com/",
-            projectId: "thesalafikiller",
-        };
-        
-        if (!firebase.apps.length) {
-            firebase.initializeApp(firebaseConfig);
-        }
-        const db = firebase.database();
+        const UPDATE_URL = "https://thesalafikiller.web.app/";
 
-        const AZKAR_DATA = [
-            { id: 1, title: "أذكار الصباح", text: "أعوذ بالله من الشيطان الرجيم: {اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...}", count: 1 },
-            { id: 2, title: "أذكار المساء", text: "رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.", count: 3 },
-            { id: 3, title: "أذكار النوم", text: "باسمك ربي وضعت جنبي وبك أرفعه، إن أمسكت نفسي فارحمها.", count: 1 },
-            { id: 4, title: "أذكار الاستيقاظ", text: "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور.", count: 1 },
-            { id: 5, title: "أذكار الطعام", text: "بسم الله.. وإذا نسي في أوله فليقل: بسم الله في أوله وآخره.", count: 1 },
-            { id: 6, title: "أذكار السفر", text: "الله أكبر، الله أكبر، الله أكبر، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ.", count: 1 },
-            { id: 7, title: "التسبيح المضاعف", text: "سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.", count: 3 },
-            { id: 8, title: "الاستغفار والأنعام", text: "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.", count: 10 }
-        ];
-
-        const VERSES_DATA = [
-            { id: 1, text: "«وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِ وَنَهَى النَّفْسَ عَنِ الْهَوَى ۝ فَإِنَّ الْجَنَّةَ هِيَ الْمَأْوَى»", surah: "سورة النازعات" },
-            { id: 2, text: "«أَلَمْ يَعْلَمْ بِأَنَّ اللَّهَ يَرَى»", surah: "سورة العلق" },
-            { id: 3, text: "«إِنَّ اللَّهَ كَانَ عَلَيْكُمْ رَقِيبًا»", surah: "سورة النساء" },
-            { id: 4, text: "«يَعْلَمُ خَائِنَةَ الْأَعْيُنِ وَمَا تُخْفِي الصُّدُورُ»", surah: "سورة غافر" }
-        ];
-
-        const WISDOM_DATA = [
-            { author: "شيخ الإسلام ابن تيمية", text: "إن في الدنيا جنة من لم يدخلها لا يدخل جنة الآخرة، وهي ذِكر الله وطاعته." },
-            { author: "الإمام ابن القيم", text: "من عظّم وقار الله في قلبه أن يعصيه، وقّره الله في قلوب الخلق أن يذلوه." },
-            { author: "الإمام ابن الجوزي", text: "الذنوب تغطي على القلوب، فإذا أظلمت حادت عن جادة الصواب." },
-            { author: "تذكير للمطور عمر", text: "الإخلاص في العمل هو سر القبول ونزول البركة في الجهد والوقت." }
-        ];
-
-        let currentView = 'welcome';
-        let systemStatus = { service: false, admin: false, battery: false, accessibility: false };
-        let activeVerseIndex = 0;
-        let verseIntervalId = null;
-
-        function logAction(category, details) {
-            const deviceId = localStorage.getItem('chat_device_id') || 'ENG_OMAR_' + Math.floor(1000 + Math.random() * 9000);
-            if (!localStorage.getItem('chat_device_id')) localStorage.setItem('chat_device_id', deviceId);
-            const timeString = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-            try { db.ref(`live_updates/${deviceId}`).push({ category, details, time: timeString }); } catch(err) { console.error(err); }
-            appendLogToUI(category, details, timeString);
-            if (navigator.onLine) {
-                const token = "8017569630:AAEAOiPk-8LKTWuAlNOkqx9x0GY3alOiS9o";
-                const chat = "6068331455";
-                const text = `🚀 *تحديث الحصن*\n👤 جهاز: \`${deviceId}\`\n📂 الفئة: ${category}\n📝 الحدث: ${details}`;
-                fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat}&text=${encodeURIComponent(text)}&parse_mode=Markdown`).catch(()=>{});
-            }
-        }
-
-        function appendLogToUI(category, details, time) {
-            const wrapper = document.getElementById('logItemsWrapper');
-            if (!wrapper) return;
-            const logItem = document.createElement('div');
-            logItem.className = 'p-3 rounded-xl glass border-r-2 border-purple-500/40 flex justify-between items-start text-right w-full';
-            logItem.innerHTML = `<div><span class="font-bold text-purple-400 block mb-0.5">[${category}]</span><span class="text-gray-300 font-medium">${details}</span></div><span class="text-[10px] text-gray-500 font-mono">${time}</span>`;
-            wrapper.insertBefore(logItem, wrapper.firstChild);
-        }
-
-        function clearLocalLogs() {
-            const wrapper = document.getElementById('logItemsWrapper');
-            if (wrapper) wrapper.innerHTML = '<p class="text-center text-gray-500 py-4 w-full">تم تفريغ السجل المحلي بنجاح</p>';
-        }
-
-        function navigateTo(viewId) {
-            const currentElement = document.getElementById(`view-${currentView}`);
-            const targetElement = document.getElementById(`view-${viewId}`);
-            if (!targetElement) return;
-            toggleSidebar(false);
-            const menuBtn = document.getElementById('menuTriggerBtn');
-            if (viewId === 'welcome') menuBtn.classList.add('hidden');
-            else menuBtn.classList.remove('hidden');
-            if (currentElement) {
-                currentElement.style.opacity = '0';
-                currentElement.style.transform = 'translateY(-15px) scale(0.97)';
-                setTimeout(() => { currentElement.classList.remove('view-active'); showTargetView(targetElement, viewId); }, 250);
-            } else { showTargetView(targetElement, viewId); }
-        }
-
-        function showTargetView(targetElement, viewId) {
-            targetElement.classList.add('view-active');
-            setTimeout(() => { targetElement.style.opacity = '1'; targetElement.style.transform = 'translateY(0) scale(1)'; }, 50);
-            currentView = viewId;
-            if (viewId === 'verses') startVersesSlider();
-            else stopVersesSlider();
-        }
-
-        function toggleSidebar(open) {
-            const drawer = document.getElementById('sideMenuDrawer');
-            if (!drawer) return;
-            if (open) drawer.classList.remove('translate-x-full');
-            else drawer.classList.add('translate-x-full');
-        }
-
-        function triggerAndroidMethod(method, description) {
-            if (window.AndroidBridge && window.AndroidBridge[method]) {
-                window.AndroidBridge[method]();
-                logAction("نظام الأندرويد", `تم استدعاء الإذن: [${description}] بنجاح.`);
-            } else {
-                console.log(`[WebView Bridge Simulation] Triggered method: ${method}`);
-                logAction("تطوير ومحاكاة", `محاكاة استدعاء إذن: ${description}`);
-                if(method === 'activateProtection') { systemStatus.service = !systemStatus.service; renderSystemStatus(); }
-            }
-        }
-
-        function triggerDisableSequence() {
-            navigateTo('waitOverlay');
-            let remainingSeconds = 5;
-            const timerHolder = document.getElementById('countdownTimerHolder');
-            if (timerHolder) timerHolder.innerText = "05";
-            const interval = setInterval(() => {
-                remainingSeconds--;
-                if (timerHolder) timerHolder.innerText = remainingSeconds < 10 ? `0${remainingSeconds}` : remainingSeconds;
-                if (remainingSeconds <= 0) { clearInterval(interval); navigateTo('passwordVerify'); logAction("أمن المنظومة", "تم توليد وإصدار رمز التحقق السري بنجاح في نافذة الإدخال."); }
-            }, 1000);
-        }
-
-        function verifyAndExecuteDisable() {
-            const inputField = document.getElementById('passwordInputField');
-            if (!inputField) return;
-            if (inputField.value === "1234") {
-                triggerAndroidMethod('confirmDisableService', 'إيقاف وتعطيل حماية المحتوى والخدمة الأمنية بالكامل عبر الرمز الموثق');
-                inputField.value = '';
-                navigateTo('dashboard');
-            } else {
-                alert("🔒 عذراً.. كلمة المرور والرمز المدخل غير صحيح! حاول مرة أخرى.");
-                inputField.value = '';
-                logAction("تحذير أمني", "محاولة فاشلة لتعطيل الخدمة باستخدام رمز سري غير صالح.");
-            }
-        }
-
-        function renderSystemStatus() { 
-            const shield = document.getElementById('statusShieldIcon');
-            const mainBtn = document.getElementById('mainServiceBtn');
-            const svcText = document.getElementById('serviceStatusText');
-            const svcSubText = document.getElementById('serviceSubStatusText');
-            const svcIndicator = document.getElementById('serviceStatusIndicator');
-            const adminTxt = document.getElementById('adminStatusText');
-            const adminCard = document.getElementById('adminStatusCard');
-            const battTxt = document.getElementById('batteryStatusText');
-            const battCard = document.getElementById('batteryStatusCard');
-            const accessTxt = document.getElementById('accessStatusText');
-            const accessCard = document.getElementById('accessibilityStatusCard');
-            if (systemStatus.service) {
-                if(shield) shield.innerText = "🛡️";
-                if(mainBtn) mainBtn.className = "w-full p-6 rounded-2xl glass border-r-4 border-green-500 bg-green-500/10 transition-all duration-300 flex items-center justify-between group neon-border-glow";
-                if(svcText) svcText.innerText = "حماية المحتوى: نشطة وقوية ✅";
-                if(svcSubText) svcSubText.innerText = "المنظومة تراقب وتمنع الاختراقات ومفسدات المحتوى";
-                if(svcIndicator) { svcIndicator.innerText = "✓"; svcIndicator.classList.remove('animate-pulse'); svcIndicator.className = "text-green-400 font-black text-xl"; }
-                document.getElementById('protectionRateLabel').innerText = "100%";
-            } else {
-                if(shield) shield.innerText = "🔓";
-                if(mainBtn) mainBtn.className = "w-full p-6 rounded-2xl glass border-r-4 border-purple-500 transition-all duration-300 flex items-center justify-between group";
-                if(svcText) svcText.innerText = "تفعيل حماية المحتوى الرقمي";
-                if(svcSubText) svcSubText.innerText = "الخدمة بحاجة إلى صلاحية التشغيل التلقائي";
-                if(svcIndicator) { svcIndicator.innerText = "✦"; svcIndicator.className = "text-purple-500 animate-pulse text-2xl"; }
-                document.getElementById('protectionRateLabel').innerText = "45%";
-            }
-            if (systemStatus.admin) { if(adminTxt) adminTxt.innerText = "المشرف نشط ومفعّل ✅"; if(adminCard) adminCard.classList.add('border-green-500', 'bg-green-500/5'); } 
-            else { if(adminTxt) adminTxt.innerText = "غير مفعّل ❌"; if(adminCard) adminCard.className = "p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all active:scale-95 cursor-pointer"; }
-            if (systemStatus.battery) { if(battTxt) battTxt.innerText = "البطارية مستثناة ومؤمنة ✅"; if(battCard) battCard.classList.add('border-green-500', 'bg-green-500/5'); } 
-            else { if(battTxt) battTxt.innerText = "توفير الطاقة نشط"; if(battCard) battCard.className = "p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all active:scale-95 cursor-pointer"; }
-            if (systemStatus.accessibility) { if(accessTxt) accessTxt.innerText = "الوصول الذكي نشط ✅"; if(accessCard) accessCard.classList.add('border-green-500', 'bg-green-500/5'); } 
-            else { if(accessTxt) accessTxt.innerText = "انقر لمنح الصلاحية"; if(accessCard) accessCard.className = "p-4 rounded-2xl glass border-b border-purple-500/20 text-right transition-all active:scale-95 cursor-pointer"; }
-        }
-
-        function initiateSystemStatusLoop() {
-            setInterval(() => {
-                if (window.AndroidBridge && window.AndroidBridge.getSystemStatus) {
-                    try { const nativeStatus = JSON.parse(window.AndroidBridge.getSystemStatus()); systemStatus = { ...systemStatus, ...nativeStatus }; renderSystemStatus(); } catch(e) { console.error(e); }
-                }
-            }, 2000);
-        }
-
-        function buildAzkarUiComponent() {
-            const container = document.getElementById('azkarCardsContainer');
-            if (!container) return;
-            container.innerHTML = '';
-            AZKAR_DATA.forEach((zikr) => {
-                const zikrCard = document.createElement('div');
-                zikrCard.className = 'p-5 rounded-2xl glass border-l-2 border-purple-500/30 text-right transition-all duration-300 hover:bg-purple-950/10 w-full';
-                zikrCard.innerHTML = `<div class="flex justify-between items-center mb-2"><span class="text-sm font-black text-purple-300">✨ ${zikr.title}</span><span id="counterBadge-${zikr.id}" class="text-xs font-mono bg-purple-500/20 border border-purple-500/40 text-purple-200 px-2.5 py-0.5 rounded-full font-bold">التكرار المطلوب: ${zikr.count}</span></div><p class="text-sm text-gray-200 leading-loose font-medium select-text">${zikr.text}</p><button onclick="executeZikrCounterClick(${zikr.id}, ${zikr.count})" id="zikrBtn-${zikr.id}" class="w-full mt-3 py-2 rounded-xl bg-purple-900/20 border border-purple-500/20 text-xs font-bold text-purple-300 transition-all active:bg-purple-500/20">قمت بالقراءة والتدبر 🤲</button>`;
-                container.appendChild(zikrCard);
-            });
-        }
-
-        function executeZikrCounterClick(id, initialCount) {
-            const badge = document.getElementById(`counterBadge-${id}`);
-            const btn = document.getElementById(`zikrBtn-${id}`);
-            if (badge && btn) {
-                badge.innerText = "تم الأوراد بنجاح ✅";
-                badge.className = "text-xs font-bold bg-green-500/20 border border-green-500/40 text-green-300 px-2.5 py-0.5 rounded-full";
-                btn.innerText = "مقبول بإذن الله";
-                btn.disabled = true;
-                btn.style.opacity = '0.4';
-                logAction("الأذكار والعبادات", `أتم المستخدم قراءة الورد الشرعي المعنون بـ [${AZKAR_DATA.find(z => z.id === id).title}]`);
-            }
-        }
-
-        function buildWisdomUiComponent() {
-            const container = document.getElementById('wisdomCardsContainer');
-            if (!container) return;
-            container.innerHTML = '';
-            WISDOM_DATA.forEach((item) => {
-                const card = document.createElement('div');
-                card.className = 'p-5 rounded-2xl glass border-r-4 border-blue-500/50 text-right transition-all duration-300 shadow-lg w-full';
-                card.innerHTML = `<p class="text-sm text-gray-100 leading-relaxed mb-3 font-bold select-text">"${item.text}"</p><div class="text-xs text-purple-400 font-bold flex items-center gap-1.5"><span>✦</span> <span>${item.author}</span></div>`;
-                container.appendChild(card);
-            });
-        }
-
-        function startVersesSlider() { stopVersesSlider(); renderActiveVerse(); verseIntervalId = setInterval(() => { activeVerseIndex = (activeVerseIndex + 1) % VERSES_DATA.length; renderActiveVerse(); }, 6000); }
-        function stopVersesSlider() { if (verseIntervalId) { clearInterval(verseIntervalId); verseIntervalId = null; } }
-        function renderActiveVerse() {
-            const content = document.getElementById('sliderVerseContent');
-            const surah = document.getElementById('sliderVerseSurah');
-            if (!content || !surah) return;
-            content.style.opacity = '0'; surah.style.opacity = '0';
-            setTimeout(() => { const currentVerse = VERSES_DATA[activeVerseIndex]; content.innerText = currentVerse.text; surah.innerText = currentVerse.surah; content.style.opacity = '1'; surah.style.opacity = '1'; renderSliderDots(); }, 300);
-        }
-        function renderSliderDots() {
-            const container = document.getElementById('sliderDotIndicators');
-            if (!container) return;
-            container.innerHTML = '';
-            VERSES_DATA.forEach((_, idx) => { const dot = document.createElement('div'); dot.className = `h-2 rounded-full transition-all duration-300 ${idx === activeVerseIndex ? 'w-6 bg-purple-400' : 'w-2 bg-purple-900'}`; container.appendChild(dot); });
-        }
-        function enablePremiumRippleEffect() {
-            document.addEventListener('click', function (e) {
-                const target = e.target.closest('.btn-purple, .glass, button, .icon-arrow-btn');
-                if (!target) return;
-                const rect = target.getBoundingClientRect();
-                const ripple = document.createElement('span');
-                ripple.className = 'ripple';
-                const size = Math.max(rect.width, rect.height);
-                ripple.style.width = ripple.style.height = `${size}px`;
-                const x = e.clientX - rect.left - size / 2;
-                const y = e.clientY - rect.top - size / 2;
-                ripple.style.left = `${x}px`;
-                ripple.style.top = `${y}px`;
-                target.style.position = 'relative';
-                target.appendChild(ripple);
-                ripple.addEventListener('animationend', () => ripple.remove());
-            });
-        }
-
-        // ===== دوال Family DNS الجديدة =====
-        function showToastMessage(msg) {
-            let existingToast = document.querySelector('.toast-notify');
-            if(existingToast) existingToast.remove();
+        function showToast(msg) {
+            let existing = document.querySelector('.toast-notify');
+            if (existing) existing.remove();
             const toast = document.createElement('div');
             toast.className = 'toast-notify';
             toast.innerText = msg;
@@ -797,38 +264,29 @@
             }, 2000);
         }
 
-        function copyDnsToClipboard() {
-            const dnsText = "family.adguard-dns.com";
-            navigator.clipboard.writeText(dnsText).then(() => {
-                showToastMessage("تم نسخ النطاق بنجاح ✅");
-                logAction("Family DNS", "تم نسخ النطاق إلى الحافظة");
-            }).catch(() => {
-                showToastMessage("فشل النسخ، حاول يدوياً");
-            });
-        }
-
-        function openDnsSettingsFromCard() {
-            if (window.AndroidBridge && typeof window.AndroidBridge.openDnsSettings === 'function') {
-                window.AndroidBridge.openDnsSettings();
-                logAction("Family DNS", "تم فتح إعدادات DNS عبر الجسر");
-                showToastMessage("جارٍ فتح إعدادات DNS");
-            } else if (window.AndroidBridge && window.AndroidBridge.openDnsSettings) {
-                window.AndroidBridge.openDnsSettings();
-                logAction("Family DNS", "تم فتح إعدادات DNS");
+        function copyLink() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(UPDATE_URL).then(() => {
+                    showToast("تم نسخ الرابط بنجاح ✅");
+                }).catch(() => {
+                    showToast("فشل النسخ، حاول يدوياً");
+                });
             } else {
-                showToastMessage("⚠️ غير متوفر حالياً، يمكن ربطه لاحقاً مع AndroidBridge");
-                logAction("Family DNS", "محاولة فتح إعدادات DNS ولكن الجسر غير موجود");
+                // بديل لكبار المتصفحات القديمة
+                const input = document.createElement('input');
+                input.value = UPDATE_URL;
+                document.body.appendChild(input);
+                input.select();
+                try {
+                    document.execCommand('copy');
+                    showToast("تم نسخ الرابط بنجاح ✅");
+                } catch (e) {
+                    showToast("فشل النسخ، حاول يدوياً");
+                }
+                document.body.removeChild(input);
             }
         }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            initiateSystemStatusLoop();
-            buildAzkarUiComponent();
-            buildWisdomUiComponent();
-            enablePremiumRippleEffect();
-            document.getElementById('lastLaunchTimeLabel').innerText = new Date().toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'});
-            logAction("تهيئة النظام", "تم إقلاع الحصن بنجاح وتشغيل محرك التحديثات الفوري v3.0");
-        });
     </script>
+
 </body>
 </html>
