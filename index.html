@@ -9,7 +9,6 @@
     <style>
         :root {
             --neon-purple: #a78bfa;
-            --neon-glow: rgba(139, 92, 246, 0.4);
             --neon-glow-strong: rgba(139, 92, 246, 0.7);
             --bg-dark-1: #0f0524;
             --bg-dark-2: #050212;
@@ -132,6 +131,8 @@
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
+            display: block;
+            text-decoration: none;
         }
 
         .btn-update::after {
@@ -167,6 +168,43 @@
             transform: scale(0.96);
         }
 
+        /* دائرة العد التنازلي */
+        .countdown-circle {
+            position: relative;
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 1rem;
+        }
+        .countdown-circle svg {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+        .countdown-circle .bg-ring {
+            fill: none;
+            stroke: rgba(139, 92, 246, 0.15);
+            stroke-width: 6;
+        }
+        .countdown-circle .progress-ring {
+            fill: none;
+            stroke: #a78bfa;
+            stroke-width: 6;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 6px rgba(167,139,250,0.8));
+            transition: stroke-dashoffset 1s linear;
+        }
+        .countdown-number {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 12px rgba(167,139,250,0.9);
+        }
+
         .toast-notify {
             position: fixed;
             bottom: 30px;
@@ -198,49 +236,59 @@
         <div class="bg-glow-orb"></div>
     </div>
 
-    <!-- ==================== الشاشة الوحيدة: تحديث ضروري ==================== -->
+    <!-- ==================== الشاشة الوحيدة ==================== -->
     <div class="w-full h-full flex items-center justify-center p-6">
         <div class="w-full max-w-md glass update-pulse rounded-[32px] p-8 border-2 text-center">
 
             <!-- أيقونة الإنذار -->
-            <div class="relative inline-flex items-center justify-center w-24 h-24 mb-6 rounded-full bg-purple-900/25 border border-purple-500/40 shadow-[0_0_30px_rgba(139,92,246,0.4)]">
-                <span class="text-5xl">🛡️</span>
+            <div class="relative inline-flex items-center justify-center w-20 h-20 mb-4 rounded-full bg-purple-900/25 border border-purple-500/40 shadow-[0_0_30px_rgba(139,92,246,0.4)]">
+                <span class="text-4xl">🛡️</span>
                 <span class="absolute -top-1 -right-1 badge-ping"></span>
             </div>
 
             <!-- العنوان -->
-            <h1 class="text-3xl font-black text-white mb-2 tracking-wide">
+            <h1 class="text-2xl font-black text-white mb-2 tracking-wide">
                 تحديث <span class="neon-purple">ضروري</span>
             </h1>
-            <p class="text-sm text-purple-300 font-bold mb-6">
-                نسختك الحالية من التطبيق لم تعد مدعومة
+            <p class="text-xs text-purple-300 font-bold mb-5">
+                نسختك الحالية لم تعد مدعومة — جارٍ التحويل تلقائياً
             </p>
 
-            <!-- النص التوضيحي -->
-            <p class="text-xs text-gray-300 leading-relaxed mb-6 font-medium">
-                نرجو منك الانتقال إلى الرابط المباشر للحصول على أحدث إصدار من <span class="text-purple-300 font-bold">The Killer Salafi</span> وتحديث قاعدة الحماية الشرعية فوراً.
+            <!-- دائرة العد التنازلي -->
+            <div class="countdown-circle" id="countdownWrapper">
+                <svg viewBox="0 0 100 100">
+                    <circle class="bg-ring" cx="50" cy="50" r="44"></circle>
+                    <circle class="progress-ring" id="progressRing" cx="50" cy="50" r="44"
+                        stroke-dasharray="276.46" stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="countdown-number" id="countdownNumber">5</div>
+            </div>
+
+            <p class="text-[11px] text-gray-400 mb-5 font-medium">
+                سيتم تحويلك إلى صفحة التحديث تلقائياً خلال
+                <span id="secondsLabel" class="font-black text-purple-300">5</span> ثوانٍ
             </p>
 
             <!-- عرض الرابط -->
-            <div dir="ltr" class="text-left text-xs font-mono bg-black/40 p-3 rounded-xl mb-5 border border-purple-500/25 text-purple-200 break-all">
+            <div dir="ltr" class="text-left text-[11px] font-mono bg-black/40 p-2.5 rounded-xl mb-4 border border-purple-500/25 text-purple-200 break-all">
                 https://thesalafikiller.web.app/
             </div>
 
-            <!-- زر التحديث الرئيسي -->
-            <a href="https://thesalafikiller.web.app/" target="_blank" rel="noopener noreferrer"
-               class="btn-update w-full py-4 rounded-2xl font-black text-base text-white flex items-center justify-center gap-2 mb-3">
-                🚀 تحديث الآن — اذهب للرابط
+            <!-- زر التحديث — نفس النافذة -->
+            <a id="mainUpdateBtn"
+               href="https://thesalafikiller.web.app/"
+               class="btn-update w-full py-4 rounded-2xl font-black text-sm text-white mb-3">
+                🚀 تحديث الآن — التحويل المباشر
             </a>
 
-            <!-- زر نسخ الرابط -->
-            <button onclick="copyLink()" class="btn-copy w-full py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-2">
-                📋 نسخ الرابط يدوياً
+            <!-- زر نسخ -->
+            <button onclick="copyLink()" class="btn-copy w-full py-2.5 rounded-2xl text-xs font-bold">
+                📋 نسخ الرابط بدلاً من ذلك
             </button>
 
-            <!-- ملاحظة سفلية -->
-            <div class="mt-6 pt-4 border-t border-purple-500/15">
+            <div class="mt-5 pt-4 border-t border-purple-500/15">
                 <p class="text-[10px] text-gray-500 italic">
-                    "وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِ وَنَهَى النَّفْسَ عَنِ الْهَوَى"
+                    "إِنَّ اللَّهَ كَانَ عَلَيْكُمْ رَقِيبًا"
                 </p>
             </div>
 
@@ -248,8 +296,83 @@
     </div>
 
     <script>
+        // ======== الرابط الهدف ========
         const UPDATE_URL = "https://thesalafikiller.web.app/";
 
+        // ======== إعدادات العد التنازلي ========
+        const TOTAL_SECONDS = 5;
+        let remaining = TOTAL_SECONDS;
+
+        const circleLength = 276.46; // محيط الدائرة (2πr) حيث r=44
+        const progressRing = document.getElementById('progressRing');
+        const countdownNumber = document.getElementById('countdownNumber');
+        const secondsLabel = document.getElementById('secondsLabel');
+        const countdownWrapper = document.getElementById('countdownWrapper');
+
+        // تعيين الحد الأقصى للدائرة
+        progressRing.style.strokeDasharray = circleLength;
+        progressRing.style.strokeDashoffset = 0;
+
+        // ======== التحويل بنفس النافذة/الويب فيو ========
+        function goToUpdatePage() {
+            // window.location.href يعمل داخل نفس الويب فيو بدون فتح متصفح خارجي
+            window.location.href = UPDATE_URL;
+        }
+
+        // ======== العد التنازلي ========
+        const countdownInterval = setInterval(() => {
+            remaining--;
+
+            // تحديث الرقم
+            countdownNumber.textContent = remaining;
+            secondsLabel.textContent = remaining;
+
+            // تحديث الدائرة (نسبة مئوية)
+            const progress = (TOTAL_SECONDS - remaining) / TOTAL_SECONDS;
+            progressRing.style.strokeDashoffset = circleLength * progress;
+
+            // تشغيل التحويل لما ينتهي
+            if (remaining <= 0) {
+                clearInterval(countdownInterval);
+                countdownNumber.textContent = "0";
+                secondsLabel.textContent = "0";
+                goToUpdatePage();
+            }
+        }, 1000);
+
+        // ======== زر التحديث يدوياً — يفتح في نفس النافذة ========
+        document.getElementById('mainUpdateBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            clearInterval(countdownInterval);
+            goToUpdatePage();
+        });
+
+        // ======== نسخ الرابط ========
+        function copyLink() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(UPDATE_URL).then(() => {
+                    showToast("تم نسخ الرابط بنجاح ✅");
+                }).catch(() => fallbackCopy());
+            } else {
+                fallbackCopy();
+            }
+        }
+
+        function fallbackCopy() {
+            const input = document.createElement('input');
+            input.value = UPDATE_URL;
+            document.body.appendChild(input);
+            input.select();
+            try {
+                document.execCommand('copy');
+                showToast("تم نسخ الرابط بنجاح ✅");
+            } catch (e) {
+                showToast("فشل النسخ، حاول يدوياً");
+            }
+            document.body.removeChild(input);
+        }
+
+        // ======== Toast ========
         function showToast(msg) {
             let existing = document.querySelector('.toast-notify');
             if (existing) existing.remove();
@@ -262,29 +385,6 @@
                 toast.classList.remove('show');
                 setTimeout(() => toast.remove(), 300);
             }, 2000);
-        }
-
-        function copyLink() {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(UPDATE_URL).then(() => {
-                    showToast("تم نسخ الرابط بنجاح ✅");
-                }).catch(() => {
-                    showToast("فشل النسخ، حاول يدوياً");
-                });
-            } else {
-                // بديل لكبار المتصفحات القديمة
-                const input = document.createElement('input');
-                input.value = UPDATE_URL;
-                document.body.appendChild(input);
-                input.select();
-                try {
-                    document.execCommand('copy');
-                    showToast("تم نسخ الرابط بنجاح ✅");
-                } catch (e) {
-                    showToast("فشل النسخ، حاول يدوياً");
-                }
-                document.body.removeChild(input);
-            }
         }
     </script>
 
